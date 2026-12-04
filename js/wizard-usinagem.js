@@ -220,7 +220,11 @@
   function btnProx() { var b = document.querySelector('#wzOv [data-a="prox"]'); if (b) b.disabled = !ok(); }
   function ligar(p) {
     var g = function (id) { return $(id); };
-    if (p.id === 'data' && g('wzDataOut')) g('wzDataOut').onchange = function (e) { A.data = e.target.value; draw(true); };
+    if (p.id === 'data' && g('wzDataOut')) g('wzDataOut').onchange = function (e) {
+      var v = e.target.value; // só aceita data completa com ano de 4 dígitos (o campo dispara a cada dígito do ano)
+      if (!/^20\d\d-\d\d-\d\d$/.test(v)) return;
+      A.data = v; draw(true);
+    };
     if (p.id === 'ini') { var t = g('wzIni'); if (!A.ini && A.ultFim) { A.ini = A.ultFim; t.value = A.ini; btnProx(); } t.oninput = function () { A.ini = t.value; A.iniTocado = true; btnProx(); }; }
     if (p.id === 'fim') { var f = g('wzFim'), d = g('wzDur'); var up = function () { A.fim = f.value; btnProx(); if (A.fim && A.ini) { var m = dur(); d.hidden = false; d.className = 'wz-av' + (m > 600 ? ' w' : ''); d.textContent = 'Das ' + A.ini + ' às ' + A.fim + ': ' + hhmm(m) + ' de trabalho.' + (m > 600 ? ' Mais de 10 horas. Confira se está certo.' : ''); } else d.hidden = true; }; f.oninput = up; up(); }
     if (p.id === 'auto' && g('wzAuto')) g('wzAuto').oninput = function (e) { A.autoT = e.target.value; btnProx(); };
