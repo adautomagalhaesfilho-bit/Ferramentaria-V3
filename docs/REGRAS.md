@@ -157,6 +157,10 @@ Perfis de fábrica: administrador da empresa, gestor, supervisor, PCM, operador.
 ### RG-20 Auditoria — padrão
 Toda alteração relevante grava: o que, registro, campo, valor antigo, valor novo, quem e quando. Correção feita direto no banco também é registrada. O registro de auditoria não pode ser editado.
 
+**Lançamentos de apontamento (Usinagem/Bancada/Projeto):** criar grava um resumo (data, setor, pessoa, molde, horário, minutos); editar grava uma linha por campo que mudou; excluir grava o lançamento inteiro (em JSON) no valor antigo, para poder ser refeito. Se o registro do histórico falhar, o lançamento segue normalmente.
+
+**Avisos de horário ao salvar (nunca bloqueiam, a pessoa confirma):** (a) hora final menor que a inicial só é aceita sem aviso quando dura até 12 h (turno da noite); acima disso avisa; (b) horário que se sobrepõe a outro lançamento da mesma pessoa no mesmo dia avisa; encostar (fim de um = início do outro) não é sobreposição. Lançamentos repetidos não são limpos nem bloqueados.
+
 ---
 
 ## 9. Decisões em aberto (não implementar sem confirmar)

@@ -586,11 +586,31 @@ async function _processarAnexoApontamento(job, ramNumero, descricaoLancamento, l
   if (nomeEl) nomeEl.innerText = 'Nenhum arquivo selecionado.';
 }
 
+// Avisos de horário (invertido ou sobreposto). Só avisa; nunca impede o lançamento e nunca quebra o salvar.
+async function _avisosHorarioForm(dados, id) {
+  try {
+    if (!dados.funcionario || !dados.horaInicio || !dados.horaFim) return [];
+    const outros = await db._get('lancamentos',
+      'data=eq.' + dados.data + '&funcionario=eq.' + encodeURIComponent(dados.funcionario),
+      'id,hora_inicio,hora_fim,job');
+    return lancAvisosHorario(dados, outros || [], id);
+  } catch (e) { return []; }
+}
+
 async function salvarForm() {
   const setor = document.getElementById('formSetor').value || _setorAtivo;
   const id    = document.getElementById('formId').value;
   const dados = coletarDadosForm(setor);
   if (!dados) return;
+  if (!window._horarioConfirmado) {
+    const avisos = await _avisosHorarioForm(dados, id);
+    if (avisos.length) {
+      confirmarAcao(avisos.join('\n\n') + '\n\nSalvar mesmo assim?', 'Salvar mesmo assim',
+        function() { window._horarioConfirmado = true; salvarForm(); });
+      return;
+    }
+  }
+  window._horarioConfirmado = false;
   const btn = document.getElementById('btnSalvarForm');
   btn.disabled = true; btn.innerText = 'Salvando...';
   try {

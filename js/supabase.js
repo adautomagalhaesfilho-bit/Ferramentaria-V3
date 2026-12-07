@@ -345,6 +345,7 @@ const db = {
       parada_programada: !!dados.paradaProgramada
     };
     const res = await db._post('lancamentos', reg);
+    await db._logLancamento(res && res[0] ? res[0].id : '', 'criar', null, null, lancResumo(reg));
     if (dados.job && dados.status) await db.salvarStatusJob(dados.job, dados.status, dados.descricao || '');
     return res;
   },
@@ -352,7 +353,8 @@ const db = {
   atualizarLancamento: async function(id, dados) {
     const mins = db._calcularMinutos(dados.horaInicio, dados.horaFim, dados.descontaAlmoco);
     const funcId = dados.funcionario ? (typeof _listas!=='undefined' && _listas?.mapaFuncionarioId?.[dados.funcionario]) || null : null;
-    return await db._patch('lancamentos', 'id=eq.' + id, {
+    const antes = await db._get('lancamentos', 'id=eq.' + id).catch(function() { return []; });
+    const novo = {
       data: dados.data, setor: dados.setor, funcionario: dados.funcionario || null,
       funcionario_id: funcId,
       job: dados.job || null, tipo: dados.tipo || null, area: dados.area || null,
@@ -372,11 +374,25 @@ const db = {
       tem_os:          !!dados.temOS,
       numero_os:       dados.temOS ? (dados.numeroOS || null) : null,
       parada_programada: !!dados.paradaProgramada
-    });
+    };
+    const res = await db._patch('lancamentos', 'id=eq.' + id, novo);
+    if (antes && antes[0]) {
+      for (const d of lancDiferencas(antes[0], novo)) await db._logLancamento(id, 'editar', d.campo, d.antigo, d.novo);
+    }
+    return res;
   },
 
   excluirLancamento: async function(id) {
-    return await db._delete('lancamentos', 'id=eq.' + id);
+    // Guarda o lançamento inteiro no histórico (valor_antigo) para poder ser refeito se foi engano
+    const antes = await db._get('lancamentos', 'id=eq.' + id).catch(function() { return []; });
+    const res = await db._delete('lancamentos', 'id=eq.' + id);
+    if (antes && antes[0]) await db._logLancamento(id, 'excluir', null, JSON.stringify(antes[0]), null);
+    return res;
+  },
+
+  // Histórico de lançamentos: nunca bloqueia a ação principal se o registro falhar
+  _logLancamento: async function(id, acao, campo, antigo, novo) {
+    if (typeof registrarLog === 'function') await registrarLog('lancamentos', id, acao, campo, antigo, novo);
   },
 
   buscarDescricaoJob: async function(job, maquina) {
