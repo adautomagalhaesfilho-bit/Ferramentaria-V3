@@ -51,7 +51,7 @@ Este documento descreve **o que existe agora** (para quem precisa mexer no códi
 | RG-17 MTBF | `confCalcular` | |
 | RG-18 diagnóstico | `diagnostico-meta.js` | |
 | RG-19 perfis | `app.js` (tela) + `usuario_ativo()`/`usuario_admin()` (banco) | perfis em uso: admin, gestor, supervisor, pcm, operador |
-| RG-20 auditoria | `registrarLog` (`supabase.js`) → `log_alteracoes` | |
+| RG-20 auditoria | `registrarLog` (`auditoria.js`) → `log_alteracoes`; lançamentos: `db._logLancamento` (`supabase.js`); avisos de horário: `js/dominio-lancamento.js` + `_avisosHorarioForm` (`apontamentos.js`) | |
 
 ## 4. Custos e riscos conhecidos
 - Arquivos grandes (dashboard 86 KB, rh 81, apontamentos 65, pcm 60, app 54, pcm-indicadores 53, banco-horas 51, diagnostico-meta 40, supabase 39, ficha 31) e linhas de até ~1.200 caracteres: cada alteração exige muita leitura.
