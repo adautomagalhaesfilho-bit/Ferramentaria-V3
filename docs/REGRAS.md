@@ -133,6 +133,27 @@ MTTR do molde = **tempo corrido** de parada: começa na corretiva e termina quan
 ### RG-17 MTBF — padrão
 Tempo montado na injetora (histórico do PCM) e ciclos (contador) entre ocorrências consecutivas. Contador zerado continua somando. Só entram informações que a empresa controla.
 
+### RG-21 Criticidade do molde A/B/C — padrão, valores parametrizáveis
+Serve para decidir **quais moldes recebem preventiva primeiro**. Cada molde é de uma classe; o cálculo é refeito toda vez que o PCM é aberto.
+
+**Grupo do molde.** Molde montado numa injetora hoje fica no grupo da **Produção** dessa injetora (Produção 01, 02, 03, 04...). Molde que não está em injetora (Ferramentaria, sala de moldes, etc.) fica no grupo **Fora de máquina**, que conta igual aos outros.
+
+**Classe A (mais críticos).** Dentro de **cada grupo**, ordena os moldes pelo **MTTR** (do maior para o menor) e marca como A os primeiros, até chegar a **20% dos moldes do grupo** (arredondado para cima). Só concorre ao A o molde com pelo menos **3 ocorrências** de corretiva (RG-14); se não houver moldes suficientes com 3 ocorrências, o grupo tem menos A (ou nenhum). A ordem sempre separa, mesmo que a diferença seja de poucos minutos; em empate, vale o molde com mais ocorrências.
+
+**Classe B.** Não é A e ficou montado em injetora **mais de 120 dias nos últimos 12 meses** (usa o histórico do PCM, que só existe desde 26/06/2026; antes disso o molde não ganha B).
+
+**Classe C.** Todos os outros.
+
+**Corretiva de bico valvulado** (gráfico do PCM): apontamentos de Usinagem/Bancada com atividade *Bico Valvulado*, *Fiapo*, *Bico Quente* ou *Câmara Quente*, mais Bancada cujo tipo contenha "bico"; o mesmo trabalho lançado duas vezes (mesma data, hora e minutos) conta uma vez. **Alinhamento:** atividade *Alinhamento*.
+
+**Plano de preventiva do semestre.** A: a cada **2 meses** (3 no semestre); B: a cada **3 meses** (2 no semestre); C: **1 vez** no semestre. Duração média de cada preventiva: **190 minutos**. O plano é uma proposta e não altera nenhum dado.
+
+**Parâmetros (Configurações):** percentual de A = 20%; mínimo de ocorrências para A = 3; dias montado para B = 120; janela do B = 12 meses; atividades de bico valvulado; atividade de alinhamento; frequência A/B/C = 2 / 3 / 6 meses; duração média da preventiva = 190 min.
+
+**Caso de ouro.** Grupo com 10 moldes. Moldes com 3+ ocorrências e MTTR (min): M1 480, M2 300, M3 300 (4 oc.), M4 120, M5 60; os outros 5 têm menos de 3 ocorrências. 20% de 10 = **2 moldes A**: M1 (maior MTTR) e, no empate M2/M3 em 300, **M3** (mais ocorrências). M2 e M4 não são A; vão para B se ficaram montados mais de 120 dias nos últimos 12 meses, senão C. Grupo com 5 moldes e nenhum com 3 ocorrências: **nenhum A**.
+
+*Observação:* o MTTR usado é o mostrado hoje na ficha do molde. Quando a RG-16 (tempo corrido) for liberada, a classificação passa a usá-lo sem outra mudança.
+
 ---
 
 ## 6. Diagnóstico e acompanhamento
