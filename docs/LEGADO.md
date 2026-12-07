@@ -5,7 +5,7 @@
 Este documento descreve **o que existe agora** (para quem precisa mexer no código atual) e como chegar ao desenho de `ARQUITETURA.md`. Retrato de 18/11/2026, `main` no commit 1375d60.
 
 ## 1. Como a versão atual é feita
-- Site estático (HTML + JavaScript puro) no GitHub Pages, ligado direto ao Supabase (Postgres + Auth + 1 função de IA). Bibliotecas por CDN: Chart.js, supabase-js, SheetJS, ExcelJS. PWA mínimo (`sw.js`, sem cache).
+- Site estático (HTML + JavaScript puro) no GitHub Pages, ligado direto ao Supabase (Postgres + Auth + 1 função de IA). Bibliotecas hospedadas no próprio site em `js/vendor/` (versões fixas, sem CDN): Chart.js 4.5.1, datalabels 2.0.0, supabase-js 2.45.4, SheetJS 0.18.5, ExcelJS 4.4.0. PWA mínimo (`sw.js`, sem cache).
 - 1 `app.html`, 31 arquivos JS (~920 KB), 1 CSS (560 linhas); ~30 `<script>` em ordem manual com `?v=` manual; variáveis globais; HTML montado com `innerHTML` e `onclick`.
 - Banco: 38 tabelas, 59 políticas de acesso (todas as tabelas com RLS), 6 funções, 1 gatilho, 12 chaves estrangeiras; esquema em `supabase/schema/`.
 - Agendamento `horas-extras-0700` (pg_cron, 07:00 de Brasília).
