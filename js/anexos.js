@@ -73,7 +73,8 @@ async function salvarAnexoMolde(job, tipo, url, descricao, setorOrigem, lancamen
 }
 
 async function buscarAnexosMolde(job) {
-  return await db._get('molde_anexos', 'job=eq.' + encodeURIComponent(job) + '&order=criado_em.desc', '*');
+  const lista = await db._get('molde_anexos', 'job=eq.' + encodeURIComponent(job) + '&order=criado_em.desc', '*');
+  return await assinarUrlsAnexos(lista);
 }
 
 // Quem pode editar/excluir anexo: quem enviou, ou perfil de gestão (supervisor, gestor, admin)

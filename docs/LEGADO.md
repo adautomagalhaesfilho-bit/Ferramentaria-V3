@@ -27,7 +27,7 @@ Este documento descreve **o que existe agora** (para quem precisa mexer no códi
 | Banco de horas | `js/banco-horas.js`, `js/dominio-banco-horas.js` |
 | Configurações da empresa (tela do administrador) | `js/configuracoes.js`, `js/configuracoes-salvar.js`, regras em `js/dominio-config-form.js` |
 | Exportar moldes (Excel) | `js/exportar-moldes.js` |
-| Assistente de IA (Miguelito) — **desativado em 23/11/2026** | `js/miguelito.js` (fora do `app.html`), `supabase/functions/miguelito/index.ts` (no Supabase responde "desativado") |
+| Assistente de IA (Miguelito) — **desativado em 23/11/2026** | `js/miguelito.js` (removido do repositório em 07/12/2026; recuperável pelo histórico do git), `supabase/functions/miguelito/index.ts` (no Supabase responde "desativado") |
 
 ## 3. Onde cada regra mora hoje
 | Regra | Implementação atual | Observação |
@@ -77,3 +77,9 @@ tempo → escala → refeição → meta/ocupação → banco de horas (unifican
 2. Implementar no ponto da tabela da seção 3, **sem criar nova cópia** da mesma conta; se precisar de uma já existente, reutilizar a função.
 3. Subir o `?v=` do arquivo alterado em `app.html`.
 4. Conferir com números reais (consulta ao banco) e registrar correções de dados em `log_alteracoes`.
+
+## Anexos privados (07/12/2026)
+Pastas `molde-anexos` e `rh-anexos` do Storage passam a ser privadas (`supabase/migrations/0005_anexos_privados.sql`).
+O banco continua guardando o endereço antigo; `js/anexos-url.js` troca por link temporário de 1 hora ao exibir
+(`buscarAnexosMolde`, ficha do molde em `supabase.js` e lista de parciais do RH em `rh.js`).
+Travas de data (2020 até amanhã) e minutos (0 a 1440) nos lançamentos: `0004_travas_de_data_e_minutos.sql`.
