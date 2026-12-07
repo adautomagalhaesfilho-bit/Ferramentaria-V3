@@ -542,7 +542,6 @@ const db = {
   // Senhas agora ficam no Supabase Auth — aqui só perfil, setor, permissões e ativo
   salvarUsuario: async function(dados) {
     const payload = { ...dados };
-    delete payload.senha;
     if (payload.permissoes && typeof payload.permissoes === 'string') {
       try { payload.permissoes = JSON.parse(payload.permissoes); } catch(e) { /* já é objeto ou texto livre: envia como está */ }
     }

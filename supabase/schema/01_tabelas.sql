@@ -36,4 +36,4 @@ create table public.rh_parciais (id bigint, data date not null, funcionario text
 create table public.status_jobs (id bigint, job text not null, intervencao integer default 1, status text default 'Em andamento', descricao text, data_inicio date, data_fim date, created_at timestamptz default now());
 create table public.tipos_servico (id bigint, nome text not null, setor text not null, categoria text, ativo boolean default true);
 create table public.turnos (id integer, nome text not null, hora_entrada time not null, hora_saida time not null, intervalo_min integer not null default 0, dias_semana text not null, capacidade_min integer not null, ativo boolean default true);
-create table public.usuarios (id bigint, nome text not null, senha text, perfil text not null default 'operador', setor text, permissoes jsonb, ativo boolean default true, created_at timestamptz default now(), auth_user_id uuid, email_login text);
+create table public.usuarios (id bigint, nome text not null, perfil text not null default 'operador', setor text, permissoes jsonb, ativo boolean default true, created_at timestamptz default now(), auth_user_id uuid, email_login text);
