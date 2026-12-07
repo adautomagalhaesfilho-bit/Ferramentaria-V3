@@ -82,4 +82,4 @@ tempo → escala → refeição → meta/ocupação → banco de horas (unifican
 Pastas `molde-anexos` e `rh-anexos` do Storage passam a ser privadas (`supabase/migrations/0005_anexos_privados.sql`).
 O banco continua guardando o endereço antigo; `js/anexos-url.js` troca por link temporário de 1 hora ao exibir
 (`buscarAnexosMolde`, ficha do molde em `supabase.js` e lista de parciais do RH em `rh.js`).
-Travas de data (2020 até amanhã) e minutos (0 a 1440) nos lançamentos: `0004_travas_de_data_e_minutos.sql`.
+Travas de data (01/01/2026 até amanhã) e minutos (0 a 1440) nos lançamentos: `0004_travas_de_data_e_minutos.sql`.
