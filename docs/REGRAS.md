@@ -161,6 +161,8 @@ Toda alteração relevante grava: o que, registro, campo, valor antigo, valor no
 
 **Avisos de horário ao salvar (nunca bloqueiam, a pessoa confirma):** (a) hora final menor que a inicial só é aceita sem aviso quando dura até 12 h (turno da noite); acima disso avisa; (b) horário que se sobrepõe a outro lançamento da mesma pessoa no mesmo dia avisa; encostar (fim de um = início do outro) não é sobreposição. Lançamentos repetidos não são limpos nem bloqueados.
 
+**Molde só do cadastro:** lançamento novo (apontamento e produção) só aceita molde que existe no cadastro de moldes; molde vazio é permitido. A trava existe na tela e também no banco (migração 0007). Lançamento antigo com nome fora do cadastro pode ser editado sem trocar o molde.
+
 ---
 
 ## 9. Decisões em aberto (não implementar sem confirmar)
