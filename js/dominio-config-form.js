@@ -31,6 +31,11 @@ function configFormDe(C) {
     ocProducao: C.ocorrencia.producaoDias,
     ocBancada: C.ocorrencia.bancadaDias,
     ocSemHist: C.ocorrencia.bancadaSemHistDias,
+    critPercentual: C.criticidade.percentualA,
+    critMinOc: C.criticidade.minOcorrencias,
+    critDiasB: C.criticidade.diasB,
+    critBico: C.criticidade.atividadesBico.join(', '),
+    critAlinhamento: C.criticidade.atividadeAlinhamento,
   };
 }
 
@@ -69,6 +74,14 @@ function configValidar(f, nomesTurnos) {
     const n = _cfInt(f[k]);
     if (n === null || n < 0 || n > 365) erros.push('Limite de ocorrência ' + nome + ': de 0 a 365 dias.');
   });
+  const pa = _cfInt(f.critPercentual);
+  if (pa === null || pa < 0 || pa > 100) erros.push('Criticidade: percentual de moldes A de 0 a 100.');
+  const mo = _cfInt(f.critMinOc);
+  if (mo === null || mo < 1 || mo > 99) erros.push('Criticidade: mínimo de ocorrências de 1 a 99.');
+  const db = _cfInt(f.critDiasB);
+  if (db === null || db < 0 || db > 366) erros.push('Criticidade: dias montado para classe B de 0 a 366.');
+  if (!_cfLista(f.critBico).length) erros.push('Criticidade: informe ao menos uma atividade de bico valvulado.');
+  if (!String(f.critAlinhamento || '').trim()) erros.push('Criticidade: informe a atividade de alinhamento.');
   return erros;
 }
 
@@ -94,6 +107,11 @@ function configLinhas(f) {
     ocorrencia_gap_producao_dias: String(Number(f.ocProducao)),
     ocorrencia_gap_bancada_dias: String(Number(f.ocBancada)),
     ocorrencia_gap_bancada_sem_hist_dias: String(Number(f.ocSemHist)),
+    crit_percentual_a: String(Number(f.critPercentual)),
+    crit_min_ocorrencias: String(Number(f.critMinOc)),
+    crit_dias_b: String(Number(f.critDiasB)),
+    crit_atividades_bico: JSON.stringify(_cfLista(f.critBico)),
+    crit_atividade_alinhamento: String(f.critAlinhamento).trim(),
   };
   if (f.rodizioInicio) linhas.rodizio_start = f.rodizioInicio;
   if (f.rodizioTurma) linhas.rodizio_turma_start = f.rodizioTurma;

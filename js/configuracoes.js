@@ -169,6 +169,10 @@ function _cfgSecaoOutros() {
   const oc = `<div style="display:flex;gap:12px;flex-wrap:wrap">${g('Produção: juntar até (dias)',
     'ocProducao')}${g('Bancada com histórico: até (dias)', 'ocBancada')}${g('Bancada sem histórico: até (dias)',
       'ocSemHist')}</div>`;
+  const cr = `<div style="display:flex;gap:12px;flex-wrap:wrap">${g('Moldes classe A (% do grupo)',
+    'critPercentual')}${g('Mínimo de ocorrências para ser A', 'critMinOc')}${g('Dias montado para ser B (últimos 12 meses)',
+    'critDiasB')}</div><div style="display:flex;gap:12px;flex-wrap:wrap">${g('Atividades de bico valvulado (separe por vírgula)',
+    'critBico', 'text')}${g('Atividade de alinhamento', 'critAlinhamento', 'text')}</div>`;
   return (
     _cfgCard(
       'Isentos de meta (RG-06)',
@@ -187,6 +191,12 @@ function _cfgSecaoOutros() {
       'Corretivas do mesmo molde dentro desses prazos contam como uma só ocorrência.',
       oc,
       'ocorrencia',
+    ) +
+    _cfgCard(
+      'PCM — criticidade do molde A/B/C (RG-21)',
+      'Classe A: moldes com maior tempo de conserto em cada Produção. Classe B: muito tempo montado em injetora.',
+      cr,
+      'criticidade',
     )
   );
 }
@@ -212,6 +222,7 @@ const _CFG_GRUPOS = {
   isentos: ['isentoSetores', 'isentoCargos'],
   bh: ['bhDia'],
   ocorrencia: ['ocProducao', 'ocBancada', 'ocSemHist'],
+  criticidade: ['critPercentual', 'critMinOc', 'critDiasB', 'critBico', 'critAlinhamento'],
 };
 function _cfgRestaurar(grupo) {
   const fab = configFormDe(CONFIG_FABRICA);

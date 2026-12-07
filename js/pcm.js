@@ -134,8 +134,10 @@ async function inicializarPCM() {
   <div class="pcm-abas" role="tablist">
     <button role="tab" data-aba="moldes" aria-selected="true" onclick="mostrarAbaPCM('moldes')">🗂️ Moldes</button>
     <button role="tab" data-aba="ind" aria-selected="false" onclick="mostrarAbaPCM('ind')">📊 Indicadores</button>
+    <button role="tab" data-aba="crit" aria-selected="false" onclick="mostrarAbaPCM('crit')">🎯 Criticidade</button>
   </div>
   <div id="pcmAbaInd" style="display:none"></div>
+  <div id="pcmAbaCrit" style="display:none"></div>
   <div id="pcmAbaMoldes">
   <div class="cards-row" id="pcmResumoCards"></div>
 

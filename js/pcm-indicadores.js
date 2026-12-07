@@ -487,6 +487,10 @@
     #pcmAbaInd{--pi-ink:#14202e;--pi-mut:#5a6a7b;--pi-line:#d3dae2;--pi-soft:#e6ebf0;--pi-acc:#0056b3;--pi-accs:#dbe9f7;--pi-sig:#b86a00}
     .pcm-abas{display:flex;gap:2px;border-bottom:1px solid #d3dae2;margin-bottom:16px}
     .pcm-abas button{border:0;background:none;padding:10px 16px;cursor:pointer;font:inherit;font-weight:600;color:#5a6a7b;border-bottom:3px solid transparent;margin-bottom:-1px}
+    .pc-chip{background:#eef2f6;border-radius:12px;padding:3px 10px;margin-right:6px;font-size:13px}
+    .pc-seg button{border:1px solid #d3dae2;background:#fff;padding:6px 12px;cursor:pointer;font:inherit}
+    .pc-seg button[aria-pressed=true]{background:#0056b3;color:#fff;border-color:#0056b3}
+    #pcTab table{width:100%;border-collapse:collapse;font-size:13px}#pcTab th,#pcTab td{padding:6px 8px;border-bottom:1px solid #e5e9ee;text-align:left}
     .pcm-abas button[aria-selected=true]{color:#14202e;border-bottom-color:#0056b3}
     .pi-topo{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
     .pi-sub,.pi-hint{color:var(--pi-mut);font-size:13px}.pi-hint{margin:0 0 10px;max-width:70ch}
@@ -534,10 +538,12 @@
     carregar();
   };
   window.mostrarAbaPCM = function (aba) {
-    const m = q('pcmAbaMoldes'), i = q('pcmAbaInd'); if (!m || !i) return;
-    const h = q('pcmHdrAcoes'); if (h) h.style.display = aba === 'ind' ? 'none' : '';
-    m.style.display = aba === 'ind' ? 'none' : ''; i.style.display = aba === 'ind' ? '' : 'none';
+    const m = q('pcmAbaMoldes'), i = q('pcmAbaInd'), c = q('pcmAbaCrit'); if (!m || !i) return;
+    const h = q('pcmHdrAcoes'); if (h) h.style.display = aba === 'moldes' ? '' : 'none';
+    m.style.display = aba === 'moldes' ? '' : 'none'; i.style.display = aba === 'ind' ? '' : 'none';
+    if (c) c.style.display = aba === 'crit' ? '' : 'none';
     document.querySelectorAll('.pcm-abas button').forEach(b => b.setAttribute('aria-selected', b.dataset.aba === aba));
     if (aba === 'ind') window.iniciarPcmIndicadores();
+    if (aba === 'crit' && window.iniciarPcmCriticidade) window.iniciarPcmCriticidade();
   };
 })();
