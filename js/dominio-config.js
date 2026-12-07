@@ -15,6 +15,8 @@ var CONFIG_EMPRESA = {
   refeicao: { limiteDiaMin: 300, direitoPadraoMin: 60, direitoMin: {} },   // RG-08
   isentos: { setores: [], cargos: [] },                // RG-06
   ocorrencia: { producaoDias: 1, bancadaDias: 45, bancadaSemHistDias: 7 },   // RG-14: dias para juntar corretivas
+  criticidade: { percentualA: 20, minOcorrencias: 3, diasB: 120,   // RG-21
+    atividadesBico: ['Bico Valvulado', 'Fiapo', 'Bico Quente', 'Camara Quente'], atividadeAlinhamento: 'Alinhamento' },
   bhCicloDiaInicio: 1          // RG-13: dia do mês em que o ciclo do relatório começa (1 = mês cheio)
 };
 
@@ -49,6 +51,13 @@ function configurarEmpresa(fonte) {
     const n = parseInt(cfg[k], 10);
     if (cfg[k] != null && n >= 0 && !isNaN(n)) C.ocorrencia[campo] = n;
   });
+  [['crit_percentual_a', 'percentualA', 100], ['crit_min_ocorrencias', 'minOcorrencias', 99], ['crit_dias_b', 'diasB', 366]].forEach(([k, campo, max]) => {
+    const n = parseInt(cfg[k], 10);
+    if (cfg[k] != null && n >= 0 && n <= max && !isNaN(n)) C.criticidade[campo] = n;
+  });
+  const bico = _cfgJson(cfg.crit_atividades_bico, null);
+  if (Array.isArray(bico) && bico.length) C.criticidade.atividadesBico = bico.map(String);
+  if (cfg.crit_atividade_alinhamento) C.criticidade.atividadeAlinhamento = String(cfg.crit_atividade_alinhamento);
   const dia = parseInt(cfg.bh_ciclo_dia_inicio, 10);
   if (dia >= 1 && dia <= 28) C.bhCicloDiaInicio = dia;
   const iso = _cfgJson(cfg.isentos_meta, null);
