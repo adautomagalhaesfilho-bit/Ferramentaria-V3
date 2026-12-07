@@ -1165,6 +1165,7 @@ async function _renderizarParciais() {
     const mes = document.getElementById('parcFiltroMes')?.value || hojeLocal().substring(0,7);
     const _ym = mes.split('-'); const _ult = new Date(+_ym[0], +_ym[1], 0).getDate();   // último dia real do mês (nov tem 30)
     const res = await db.listarParciais(mes + '-01', mes + '-' + String(_ult).padStart(2,'0'));
+    await assinarUrlsAnexos(res, 'imagem_url');
     _parciaisCarregados = res;
     const lista = _filtrarParciaisVisiveis(res);
     const tbody = document.getElementById('tbodyParciais');

@@ -468,7 +468,7 @@ const db = {
       sistemaInjecao: (jobRow && jobRow[0] && jobRow[0].sistema_injecao) || null,
       numProjetoInjecao: (jobRow && jobRow[0] && jobRow[0].num_projeto_injecao) || null,
       pesoNominal:   (jobRow && jobRow[0] && jobRow[0].peso_nominal) || null,
-      anexos:        anexos || [],
+      anexos:        await assinarUrlsAnexos(anexos || []),
       verificacoesPeso: verificacoesPeso || []
     };
   },
