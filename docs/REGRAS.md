@@ -154,6 +154,27 @@ Serve para decidir **quais moldes recebem preventiva primeiro**. Cada molde é d
 
 *Observação:* o MTTR usado é o mostrado hoje na ficha do molde. Quando a RG-16 (tempo corrido) for liberada, a classificação passa a usá-lo sem outra mudança.
 
+### RG-22 Consulta de estoque da fábrica — padrão, valores parametrizáveis
+Tela só de **consulta** do saldo dos itens (fresas e demais itens do almoxarifado) para toda a Ferramentaria. O sistema não altera estoque.
+
+**O que é guardado por item:** código, descrição, saldo, unidade, local e, se a origem trouxer, fornecedor. **Preço, custo e qualquer valor em dinheiro nunca são importados nem guardados.** Pedidos de compra e notas não fazem parte desta regra.
+
+**Origem.** A base do ERP da empresa, lida por uma rotina que roda dentro da rede da empresa (a base não é acessível pela internet). Enquanto a rotina não existe, a tela aceita importar a planilha de estoque por um botão.
+
+**Atualização automática.** Nos horários definidos (padrão: 07:00, 12:00 e 16:00, fuso da empresa).
+
+**Conferência (duas leituras).** A rotina lê a base duas vezes seguidas e só publica o saldo se as duas leituras forem **idênticas** (mesmos itens e mesmos saldos). Se forem diferentes, repete a conferência até 3 vezes, com 2 minutos entre elas. Se continuar diferente, **mantém o último saldo confirmado** e a tela mostra o aviso "última atualização com divergência".
+
+**Hora e atraso.** A tela mostra a hora da última atualização confirmada. Se passar de **8 horas** sem atualização confirmada, mostra o aviso "saldo desatualizado".
+
+**Item que deixa de aparecer na leitura** não é apagado: fica marcado como "fora da lista" com o último saldo e a data.
+
+**Registro de execuções.** Cada execução grava hora, resultado (confirmada, divergente ou falha) e número de itens; assim se sabe quando a rotina parou.
+
+**Parâmetros (Configurações):** horários da atualização; tentativas de conferência = 3; intervalo entre tentativas = 2 min; horas para "desatualizado" = 8.
+
+**Caso de ouro.** Item R00E02147 (fresa topo), local AG, saldo 1 UN. Leitura 1 traz saldo 1 e leitura 2 traz saldo 1: **publica** saldo 1. Se a leitura 2 trouxesse saldo 2: **não publica**, tenta de novo; se continuar 1 x 2 nas 3 tentativas, a tela segue com o saldo anterior e o aviso de divergência.
+
 ---
 
 ## 6. Diagnóstico e acompanhamento
