@@ -182,7 +182,7 @@ Na ficha de cada molde, uma lista dos itens de estoque que ele usa, para ver o s
 
 **Só itens do estoque.** O código escolhido tem que existir no Estoque da fábrica (RG-22): a escolha é por busca de código ou descrição, sem digitar item solto. Itens fora do estoque (peça sob medida, compra externa) ficam para uma etapa futura, separados como "itens fora do sistema".
 
-**O que aparece (vem do estoque, nunca é copiado):** código, descrição, unidade, **saldo** e quantidade que o molde usa. O saldo é a **soma** de todas as linhas daquele código no estoque (todos os locais e empresas), com o filtro de colunas igual ao do estoque. O mesmo código não entra duas vezes no mesmo molde.
+**O que aparece (vem do estoque, nunca é copiado):** código, descrição, unidade, **saldo** e quantidade que o molde usa. O saldo é a **soma** das linhas daquele código que ainda estão na lista do estoque (todos os locais e empresas); se nenhuma está mais na lista, soma as últimas conhecidas e avisa. O mesmo código não entra duas vezes no mesmo molde.
 
 **Atualização.** Como descrição e saldo vêm do estoque, mudam sozinhos a cada atualização do estoque; a ficha mostra a hora da última atualização do estoque.
 
