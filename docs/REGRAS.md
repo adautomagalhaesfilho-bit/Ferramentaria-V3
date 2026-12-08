@@ -194,6 +194,18 @@ Na ficha de cada molde, uma lista dos itens de estoque que ele usa, para ver o s
 
 **Caso de ouro.** Molde PMX 2041 usa o item R00E02147, quantidade 2. O estoque tem R00E02147 local AG saldo 1 UN e local FE saldo 3 UN. A ficha mostra: R00E02147, usa 2, **saldo 4 UN**. Na próxima atualização, se AG passar a 0, mostra saldo 3. Se o item sumir da lista do estoque, mostra "fora da lista do estoque" com o saldo 3. Tentar incluir R00E02147 de novo no mesmo molde: não permite.
 
+### RG-25 Referência por identificador (id) — padrão
+Todo registro que se refere a um **molde** ou a um **funcionário** guarda o **id** do cadastro, não só o nome. O nome continua gravado ao lado, como cópia legível, mas quem manda é o id. Assim, mudar o nome de um molde ou de um funcionário nunca faz um lançamento ou ficha "perder" o vínculo.
+- **Renomear.** Ao mudar o nome no cadastro, o nome gravado em todos os registros ligados àquele id muda junto, na mesma operação. Nenhum histórico fica com o nome antigo.
+- **Registro novo.** O sistema grava o id sozinho a partir do cadastro; a pessoa continua escolhendo pelo nome. Molde ou funcionário que não está no cadastro não é aceito (molde: RG já em vigor; funcionário: o mesmo).
+- **Excluir.** Molde ou funcionário que já tem registros ligados **não pode ser excluído**; o caminho é marcá-lo como inativo. Nada de apagar histórico.
+- **Itens que não são molde** (BANCADA, PRODUÇÃO, MANUTENÇÃO, TREINAMENTO e semelhantes) ficam como estão, sem id de molde.
+- **Nomes antigos de projeto** que não estão no cadastro ficam sem id e **não são alterados**; só ganham id se o molde correspondente for cadastrado depois.
+- **Registros sem funcionário** ("Sem Operador" ou em branco) ficam como estão.
+- **Segurança da migração.** Antes de qualquer alteração no banco, uma cópia completa das tabelas é guardada à parte. A migração só acrescenta o id e preenche; nenhum nome ou dado existente é alterado ou apagado. Depois de rodar, uma conferência compara quantos registros têm id, quantos não têm e por quê.
+- **Etapas.** (1) Banco: acrescentar o id, preencher o histórico, manter o id sozinho nos registros novos e propagar renomeação. (2) Telas: passar a buscar e filtrar por id, mantendo o nome só para exibir. (3) Demais tabelas de funcionário que ainda guardam só o nome.
+- **Caso de ouro.** O molde "BX R16 T cav 2" (id 57) tem 120 lançamentos, 3 pendências e 1 localização. O cadastro passa a chamar "TII R16 cav 2". Resultado: os 120 lançamentos, as 3 pendências e a localização continuam ligados ao id 57 e todos mostram "TII R16 cav 2"; a ficha encontra tudo. Tentar excluir o molde 57 é recusado ("tem registros; marque como inativo").
+
 ---
 
 ## 6. Diagnóstico e acompanhamento
