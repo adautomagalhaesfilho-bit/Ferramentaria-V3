@@ -6,6 +6,12 @@ function _estTexto(v) {
   return v === null || v === undefined ? '' : String(v).trim();
 }
 
+// Coluna cujo cabeçalho contém o trecho (ex.: "NomeFornecedor", "Fornecedor Principal")
+function _estPorParte(c, parte) {
+  var k = Object.keys(c).filter(function (x) { return x.indexOf(parte) >= 0; })[0];
+  return k ? c[k] : '';
+}
+
 // Aceita 1, "1", "1,5" e "1.234,5" (formato brasileiro)
 function estoqueNumero(v) {
   if (typeof v === 'number') return isFinite(v) ? v : null;
@@ -40,7 +46,7 @@ function estoqueNormalizarLinhas(linhas) {
       saldo: saldo,
       unidade: _estTexto(c['unidade']),
       local: _estTexto(c['local']),
-      fornecedor: _estTexto(c['fornecedor']),
+      fornecedor: _estTexto(c['fornecedor'] || _estPorParte(c, 'fornec')),
     };
     var chave = item.codigo + '|' + item.local;
     if (!porChave[chave]) {

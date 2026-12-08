@@ -50,3 +50,8 @@ test('situação: ok até 8 horas, desatualizado depois, sem dados se nunca atua
   assert.strictEqual(e.estoqueSituacao('2026-12-08T07:00:00Z', '2026-12-08T15:30:00Z', 8), 'desatualizado');
   assert.strictEqual(e.estoqueSituacao(null, '2026-12-08T15:30:00Z', 8), 'sem-dados');
 });
+
+test('fornecedor é lido mesmo com o cabeçalho diferente (ex.: NomeFornecedor)', () => {
+  const r = e.estoqueNormalizarLinhas([linha('X1', 1, { NomeFornecedor: 'SECO TOOLS' })]);
+  assert.strictEqual(r.itens[0].fornecedor, 'SECO TOOLS');
+});
