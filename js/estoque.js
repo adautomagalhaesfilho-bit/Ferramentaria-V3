@@ -80,9 +80,13 @@
         : '');
   }
 
+  // Lê todas as abas e acha a tabela de estoque (cabeçalho com ID e Saldo), esteja na linha e na aba que estiver
   async function lerPlanilha(arquivo) {
     var wb = XLSX.read(await arquivo.arrayBuffer(), { type: 'array' });
-    return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+    var abas = wb.SheetNames.map(function (nome) {
+      return { nome: nome, matriz: XLSX.utils.sheet_to_json(wb.Sheets[nome], { header: 1, defval: '' }) };
+    });
+    return estoqueAcharTabela(abas);
   }
 
   window.estoqueImportar = async function (input) {
@@ -90,7 +94,10 @@
     input.value = '';
     if (!arq) return;
     try {
-      var r = estoqueNormalizarLinhas(await lerPlanilha(arq));
+      var tabela = await lerPlanilha(arq);
+      if (!tabela)
+        return toast('Não achei a tabela de estoque. Em nenhuma aba existe cabeçalho com ID e Saldo.', 'erro');
+      var r = estoqueNormalizarLinhas(tabela.linhas);
       if (!r.itens.length)
         return toast(
           'Não encontrei itens. A planilha precisa ter as colunas ID, Produto, Saldo, Unidade e Local.',

@@ -55,3 +55,27 @@ test('fornecedor é lido mesmo com o cabeçalho diferente (ex.: NomeFornecedor)'
   const r = e.estoqueNormalizarLinhas([linha('X1', 1, { NomeFornecedor: 'SECO TOOLS' })]);
   assert.strictEqual(r.itens[0].fornecedor, 'SECO TOOLS');
 });
+
+test('acha a tabela em qualquer aba e em qualquer linha de cabeçalho', () => {
+  const abas = [
+    { nome: 'Resumo', matriz: [['Total', 10]] },
+    {
+      nome: 'Dados',
+      matriz: [
+        ['Relatório de estoque'],
+        [],
+        ['Recno', 'ID', 'Produto', 'Local', 'Saldo', 'Unidade'],
+        [1, 'R00E02147', 'FRESA', 'AG', 1, 'UN'],
+        [2, 'R00E01481', 'FRESA 2', 'AG', '2', 'PC'],
+      ],
+    },
+  ];
+  const t = e.estoqueAcharTabela(abas);
+  assert.strictEqual(t.aba, 'Dados');
+  const r = e.estoqueNormalizarLinhas(t.linhas);
+  assert.deepStrictEqual(
+    r.itens.map((i) => i.codigo),
+    ['R00E02147', 'R00E01481'],
+  );
+  assert.strictEqual(e.estoqueAcharTabela([{ nome: 'X', matriz: [['a', 'b']] }]), null);
+});
