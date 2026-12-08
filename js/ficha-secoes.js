@@ -1,8 +1,8 @@
 // ==========================================
-// 🗂️ FICHA-SECOES.JS — seções da ficha do molde minimizadas por padrão; clique no título para abrir/fechar
+// 🗂️ FICHA-SECOES.JS — seções da ficha do molde abertas por padrão; clique no título recolhe/abre
 // ==========================================
 (function () {
-  var abertas = {}; // lembra, durante a sessão, as seções que o usuário abriu (pelo título)
+  var fechadas = {}; // lembra, durante a sessão, as seções que o usuário recolheu (pelo título)
   var TITULO = '.grafico-titulo, [style*="font-weight:700;color:#1e3a5f;font-size:15px"]';
 
   function css() {
@@ -16,9 +16,7 @@
       '.ficha-sec.fechada>:not(.ficha-sec-cab){display:none!important}' +
       '.ficha-sec.fechada .ficha-sec-cab{margin-bottom:0!important}' +
       '.ficha-sec.fechada .ficha-sec-cab .ficha-sec-ctl{display:none!important}' +
-      '.ficha-sec.fechada .grafico-titulo{margin-bottom:0!important}' +
-      '.ficha-sec-barra{display:flex;gap:14px;justify-content:flex-end;font-size:12px;margin:0 0 8px}' +
-      '.ficha-sec-barra a{cursor:pointer;color:#2563eb}';
+      '.ficha-sec.fechada .grafico-titulo{margin-bottom:0!important}';
     document.head.appendChild(st);
   }
 
@@ -28,8 +26,8 @@
 
   function aplicar(card, abrir) {
     card.classList.toggle('fechada', !abrir);
-    if (abrir) abertas[nome(card)] = true;
-    else delete abertas[nome(card)];
+    if (abrir) delete fechadas[nome(card)];
+    else fechadas[nome(card)] = true;
   }
 
   function preparar(card) {
@@ -55,16 +53,7 @@
     var seta = document.createElement('span');
     seta.className = 'ficha-sec-seta';
     t.insertBefore(seta, t.firstChild);
-    aplicar(card, !!abertas[nome(card)]);
-  }
-
-  function barra(raiz) {
-    var primeira = raiz.querySelector('.ficha-sec');
-    if (!primeira || raiz.querySelector('.ficha-sec-barra')) return;
-    var b = document.createElement('div');
-    b.className = 'ficha-sec-barra';
-    b.innerHTML = '<a data-acao="abrir">Expandir tudo</a><a data-acao="fechar">Recolher tudo</a>';
-    primeira.parentNode.insertBefore(b, primeira);
+    aplicar(card, !fechadas[nome(card)]);
   }
 
   window.fichaSecoesAplicar = function () {
@@ -72,7 +61,6 @@
     if (!raiz) return;
     css();
     Array.prototype.forEach.call(raiz.querySelectorAll('.card, .grafico-card'), preparar);
-    barra(raiz);
     if (!raiz.getAttribute('data-sec-ev')) {
       raiz.setAttribute('data-sec-ev', '1');
       // partes que chegam depois (confiabilidade, itens do molde) também entram na regra
@@ -85,14 +73,6 @@
         });
       }).observe(raiz, { childList: true, subtree: true });
       raiz.addEventListener('click', function (e) {
-        var a = e.target.closest('.ficha-sec-barra a');
-        if (a) {
-          var abrir = a.getAttribute('data-acao') === 'abrir';
-          Array.prototype.forEach.call(raiz.querySelectorAll('.ficha-sec'), function (c) {
-            aplicar(c, abrir);
-          });
-          return window.dispatchEvent(new Event('resize'));
-        }
         var cab = e.target.closest('.ficha-sec-cab');
         if (!cab || e.target.closest('button, a, input, select, textarea, label')) return;
         var card = cab.parentNode;
