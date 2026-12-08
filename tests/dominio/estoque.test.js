@@ -19,6 +19,7 @@ test('preço, custo e colunas de pedido/nota nunca entram nos itens', () => {
   assert.deepStrictEqual(Object.keys(r.itens[0]).sort(), [
     'codigo',
     'descricao',
+    'empresa',
     'fornecedor',
     'local',
     'saldo',
@@ -49,4 +50,45 @@ test('situação: ok até 8 horas, desatualizado depois, sem dados se nunca atua
   assert.strictEqual(e.estoqueSituacao('2026-12-08T07:00:00Z', '2026-12-08T14:00:00Z', 8), 'ok');
   assert.strictEqual(e.estoqueSituacao('2026-12-08T07:00:00Z', '2026-12-08T15:30:00Z', 8), 'desatualizado');
   assert.strictEqual(e.estoqueSituacao(null, '2026-12-08T15:30:00Z', 8), 'sem-dados');
+});
+
+test('fornecedor é lido mesmo com o cabeçalho diferente (ex.: NomeFornecedor)', () => {
+  const r = e.estoqueNormalizarLinhas([linha('X1', 1, { NomeFornecedor: 'SECO TOOLS' })]);
+  assert.strictEqual(r.itens[0].fornecedor, 'SECO TOOLS');
+});
+
+test('acha a tabela em qualquer aba e em qualquer linha de cabeçalho', () => {
+  const abas = [
+    { nome: 'Resumo', matriz: [['Total', 10]] },
+    {
+      nome: 'Dados',
+      matriz: [
+        ['Relatório de estoque'],
+        [],
+        ['Recno', 'ID', 'Produto', 'Local', 'Saldo', 'Unidade'],
+        [1, 'R00E02147', 'FRESA', 'AG', 1, 'UN'],
+        [2, 'R00E01481', 'FRESA 2', 'AG', '2', 'PC'],
+      ],
+    },
+  ];
+  const t = e.estoqueAcharTabela(abas);
+  assert.strictEqual(t.aba, 'Dados');
+  const r = e.estoqueNormalizarLinhas(t.linhas);
+  assert.deepStrictEqual(
+    r.itens.map((i) => i.codigo),
+    ['R00E02147', 'R00E01481'],
+  );
+  assert.strictEqual(e.estoqueAcharTabela([{ nome: 'X', matriz: [['a', 'b']] }]), null);
+});
+
+test('mesmo item em empresas diferentes são linhas diferentes, cada uma com o seu saldo (sem conflito)', () => {
+  const r = e.estoqueNormalizarLinhas([
+    linha('E00B00203', 0, { Empresa: '010101' }),
+    linha('E00B00203', 24, { Empresa: '020101' }),
+  ]);
+  assert.strictEqual(r.itens.length, 2);
+  assert.strictEqual(r.conflitos.length, 0);
+  const a = e.estoqueNormalizarLinhas([linha('X', 1, { Empresa: '010101' })]).itens;
+  const b = e.estoqueNormalizarLinhas([linha('X', 1, { Empresa: '020101' })]).itens;
+  assert.ok(!e.estoqueLeiturasIguais(a, b));
 });
