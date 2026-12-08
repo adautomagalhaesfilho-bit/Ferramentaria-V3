@@ -188,6 +188,8 @@ function renderizarFicha(job, res) {
     <div style="height:280px"><canvas id="chartFichaTipos"></canvas></div>
   </div>
 
+  <div id="fichaItens"><div class="loader-inline"><div class="spinner-sm"></div><span>Carregando itens do molde...</span></div></div>
+
   <div id="fichaConfiab"><div class="loader-inline"><div class="spinner-sm"></div><span>Calculando confiabilidade...</span></div></div>
 
   <div class="card">
@@ -328,6 +330,7 @@ function renderizarFicha(job, res) {
   }, 100);
 
   renderizarTimeline(hist, lancs, res.pendencias||[], res.localizacao||null, res.histLoc||[]);
+  if (typeof fichaItensIniciar==='function') fichaItensIniciar(job);
   if (typeof confiabilidadeRenderizar === 'function') confiabilidadeRenderizar(job);
   renderizarTabelaFicha(_lancsFicha, _lancsProdFicha);
 }
