@@ -188,7 +188,7 @@ function renderizarHistorico(res, setor) {
       <td><b>${dt}</b></td>
       <td>${typeof nomeTecnicoClicavel==='function'?nomeTecnicoClicavel(l.funcionario):esc(l.funcionario||'—')}</td>
       <td>${col3}</td>
-      <td><b>${esc(l.job||'—')}</b></td>
+      <td><b>${typeof moldeClicavel==='function'?moldeClicavel(l.job):esc(l.job)}</b></td>
       <td style="font-size:12px">${esc(hr1)}</td>
       <td style="font-size:12px">${esc(hr2)}</td>
       <td>${prod}</td>
@@ -266,7 +266,7 @@ function renderizarHistoricoProducao(res, ini, fim) {
       <td><b>${esc(l.injetora||'—')}</b></td>
       <td><span style="background:#d1fae5;color:#059669;font-size:11px;padding:2px 8px;border-radius:8px;font-weight:600">${esc(l.tipo||'—')}</span></td>
       <td style="font-size:12px">${esc(l.atividade||'—')}</td>
-      <td><b>${esc(l.molde||'—')}</b></td>
+      <td><b>${typeof moldeClicavel==='function'?moldeClicavel(l.molde):esc(l.molde)}</b></td>
       <td><span style="color:#10b981;font-weight:700">${esc(hrProd)}</span></td>
       <td style="font-size:12px;color:#64748b">${esc(l.descricao||'')} ${flags}</td>
     </tr>`;

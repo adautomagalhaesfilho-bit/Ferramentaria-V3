@@ -86,7 +86,7 @@ async function carregarAlertaPendencias() {
           </div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;max-width:60%">
-          ${pend.slice(0,3).map(p=>`<span style="background:#fff;border:1px solid #fde68a;padding:3px 10px;border-radius:8px;font-size:11px;color:#92400e"><b>${esc(p.job)}</b>: ${esc(p.texto.length>28?p.texto.slice(0,28)+'…':p.texto)}</span>`).join('')}
+          ${pend.slice(0,3).map(p=>`<span style="background:#fff;border:1px solid #fde68a;padding:3px 10px;border-radius:8px;font-size:11px;color:#92400e"><b>${typeof moldeClicavel==='function'?moldeClicavel(p.job):esc(p.job)}</b>: ${esc(p.texto.length>28?p.texto.slice(0,28)+'…':p.texto)}</span>`).join('')}
           ${pend.length>3?`<span style="font-size:11px;color:#92400e;align-self:center;font-weight:700">+${esc(pend.length-3)}</span>`:''}
         </div>
       </div>
@@ -637,7 +637,7 @@ function _criarCardPCM(m, info) {
   return `<div style="background:${esc(bgCard)};border:1px solid ${estaParado?'#fecaca':'var(--borda)'};border-left:4px solid ${esc(corBorda)};border-radius:10px;padding:14px">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
       <div>
-        <div style="font-size:14px;font-weight:700;color:#1e3a5f">${esc(m.job)}</div>
+        <div style="font-size:14px;font-weight:700;color:#1e3a5f">${typeof moldeClicavel==='function'?moldeClicavel(m.job):esc(m.job)}</div>
         ${m.localizacao==='Em Máquina'&&m.maquina
           ? `<div style="font-size:11px;color:#10b981;font-weight:600;margin-top:2px">🏭 ${esc(m.maquina)}</div>`
           : ''}

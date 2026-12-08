@@ -711,7 +711,7 @@ function _renderizarPendentesBH() {
     const cor = r.tipo==='Credito' ? '#059669' : '#dc2626';
     return `<tr>
       <td><b>${esc(r.data.split('-').reverse().join('/'))}</b></td>
-      <td>${esc(r.funcionario)}</td>
+      <td>${typeof nomeTecnicoClicavel==='function'?nomeTecnicoClicavel(r.funcionario):esc(r.funcionario)}</td>
       <td style="font-size:11px;color:#64748b">${esc(r.origem)}</td>
       <td style="font-weight:700;color:${cor}">${esc(fmtMinSaldo(_sinalBH(r)))}</td>
       <td style="font-size:12px;color:#64748b">${esc(r.descricao||'—')}<div id="bhDet-${r.id}" style="margin-top:4px;color:#0f172a">${_detalheBHCache[r.id] || '<span style="color:#94a3b8">Carregando horários...</span>'}</div></td>

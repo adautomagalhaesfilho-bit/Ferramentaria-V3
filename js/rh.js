@@ -1218,7 +1218,7 @@ function _renderizarResumoAlmoco(lista) {
     <div style="font-size:13px;font-weight:700;color:#1e3a5f;margin:4px 0 8px">🍽️ Almoço fora do horário (após ${LIMITE_ALMOCO}) — resumo do mês</div>
     <div class="table-wrap" style="margin-bottom:16px"><table>
       <thead><tr><th>Técnico</th><th>Ocorrências</th><th>Aguardando</th><th>Aprovadas</th><th>Reprovadas</th></tr></thead>
-      <tbody>${r.map(x=>`<tr><td><b>${esc(x.nome)}</b></td><td>${x.total}</td><td>${x.pend||'—'}</td><td>${x.apr||'—'}</td><td style="${x.rep?'color:#991b1b;font-weight:700':''}">${x.rep||'—'}</td></tr>`).join('')}</tbody>
+      <tbody>${r.map(x=>`<tr><td><b>${typeof nomeTecnicoClicavel==='function'?nomeTecnicoClicavel(x.nome):esc(x.nome)}</b></td><td>${x.total}</td><td>${x.pend||'—'}</td><td>${x.apr||'—'}</td><td style="${x.rep?'color:#991b1b;font-weight:700':''}">${x.rep||'—'}</td></tr>`).join('')}</tbody>
     </table></div>`;
 }
 
@@ -1234,7 +1234,7 @@ function abrirDecisaoAtraso(id, status) {
   <div class="modal" style="display:block;max-width:440px">
     <div class="modal-header"><h3>${reprova?'❌ Reprovar':'✅ Aprovar'} saída de almoço</h3><button onclick="fecharDecisaoAtraso()">✕</button></div>
     <div class="modal-body">
-      <div style="font-size:13px;margin-bottom:10px"><b>${esc(p.funcionario)}</b> — ${p.data?p.data.split('-').reverse().join('/'):''} às ${esc(p.inicio?p.inicio.substring(0,5):'—')}</div>
+      <div style="font-size:13px;margin-bottom:10px"><b>${typeof nomeTecnicoClicavel==='function'?nomeTecnicoClicavel(p.funcionario):esc(p.funcionario)}</b> — ${p.data?p.data.split('-').reverse().join('/'):''} às ${esc(p.inicio?p.inicio.substring(0,5):'—')}</div>
       <div style="font-size:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin-bottom:12px"><b>Justificativa:</b> ${esc(p.obs||'—')}</div>
       <div class="form-group"><label>Observação da decisão ${reprova?'*':'(opcional)'}</label><textarea id="decAtrasoObs" rows="3" style="width:100%"></textarea></div>
     </div>

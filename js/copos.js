@@ -282,7 +282,7 @@ async function renderizarCompatibilidadeCopo(copoId) {
     <div id="copoCompatLista" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px">
       ${compativeis.length ? compativeis.map(c => `
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;background:#f8fafc;padding:6px 10px;border-radius:6px">
-          <span>Copo ${esc(c.codigo)} <span style="color:#94a3b8">(${esc(c.job)})</span></span>
+          <span>Copo ${esc(c.codigo)} <span style="color:#94a3b8">(${typeof moldeClicavel==='function'?moldeClicavel(c.job):esc(c.job)})</span></span>
           <button class="btn-danger" style="font-size:10px;padding:2px 8px" onclick="removerCompatibilidadeCopo(${c._compatId},${copoId})">Remover</button>
         </div>`).join('') : '<div style="font-size:11px;color:#94a3b8">Nenhum copo compatível cadastrado.</div>'}
     </div>

@@ -210,6 +210,18 @@ A empresa define seus **setores** e, para cada um: se lança apontamento, se ent
 
 ---
 
+## 7a. Navegação (padrão do produto)
+
+### RG-24 Nome clicável: molde e funcionário — padrão
+Em **toda tela** em que o nome de um **molde** aparece como dado (tabelas, listas, cartões, avisos), clicar no nome abre a **ficha do molde**. Em toda tela em que o nome de um **funcionário/técnico** aparece como dado, clicar abre a **ficha do funcionário**. Serve para economizar cliques entre telas.
+- **Permissão:** só vira link se a pessoa pode abrir a ficha de destino (ficha do molde: permissão "ficha"; ficha do funcionário: RH ou administrador). Sem permissão, o nome aparece como texto simples.
+- **Aparência:** nome em azul com sublinhado pontilhado e dica "Abrir a ficha...". Clicar no nome não dispara a ação da linha onde ele está.
+- **Exceções:** o nome no título da própria ficha, em títulos de janelas (modais), em campos de digitação, listas de escolha e gráficos (o gráfico já abre a ficha ao clicar na barra).
+- **Regra de código:** nome de molde usa sempre `moldeClicavel(nome)` e nome de funcionário usa sempre `nomeTecnicoClicavel(nome)`; tela nova que mostre esses nomes usa os dois, nunca escreve o nome solto.
+- **Caso de ouro.** Na lista de lançamentos, a linha "BX R16 T cav 2 — Kleberson" mostra os dois nomes em azul. Quem tem acesso à ficha clica no molde e cai na ficha dele; clicar em Kleberson abre a ficha do funcionário (se tiver RH). Quem não tem acesso vê os mesmos nomes em texto simples e a linha continua abrindo a edição normalmente.
+
+---
+
 ## 8. Acesso, perfis e auditoria
 
 ### RG-19 Perfis e permissões — padrão com permissões parametrizáveis

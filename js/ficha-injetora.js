@@ -170,7 +170,7 @@ function renderizarFichaInjetora(nome, dados) {
               <td><b>${l.data?l.data.split('-').reverse().join('/'):'—'}</b></td>
               <td><span style="background:${esc(corT)}20;color:${esc(corT)};padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700">${esc(l.tipo)}</span></td>
               <td style="font-size:12px">${esc(l.atividade||'—')}</td>
-              <td style="font-size:12px">${esc(l.molde||'—')}</td>
+              <td style="font-size:12px">${typeof moldeClicavel==='function'?moldeClicavel(l.molde):esc(l.molde||'—')}</td>
               <td style="font-size:12px">${(l.tecnicos||'').split(',').map(t=>t.trim()).filter(Boolean).map(t=>typeof nomeTecnicoClicavel==='function'?nomeTecnicoClicavel(t):esc(t)).join(', ') || '—'}</td>
               <td style="color:#10b981;font-weight:700">${esc(fmtMin(l.minutos||0))}</td>
               <td style="font-size:11px">${flags||'—'}</td>

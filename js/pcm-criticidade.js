@@ -132,7 +132,7 @@
         .map(function (m) {
           return (
             '<tr><td>' +
-            esc(m.molde) +
+            (typeof moldeClicavel === 'function' ? moldeClicavel(m.molde) : esc(m.molde)) +
             '</td><td>' +
             esc(m.grupo) +
             '</td><td><b style="color:' +

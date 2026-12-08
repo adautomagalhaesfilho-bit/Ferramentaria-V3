@@ -390,7 +390,7 @@ async function abrirDetalheRAM(ramId, job) {
           <div style="font-size:12px;font-weight:700;color:#0056b3;margin-bottom:4px">${esc(setor)} (${porSetor[setor].length})</div>
           ${porSetor[setor].map(a => `
             <div style="font-size:12px;color:#475569;padding:5px 0;border-bottom:1px dashed #f1f5f9">
-              <b>${a.data?a.data.split('-').reverse().join('/'):'—'}</b> · ${esc(a.funcionario||'—')} · ${esc(a.horaInicio||'—')}–${esc(a.horaFim||'—')}
+              <b>${a.data?a.data.split('-').reverse().join('/'):'—'}</b> · ${typeof nomeTecnicoClicavel==='function'?nomeTecnicoClicavel(a.funcionario):esc(a.funcionario||'—')} · ${esc(a.horaInicio||'—')}–${esc(a.horaFim||'—')}
               ${a.descricao?`<div style="color:#94a3b8">${esc(a.descricao)}</div>`:''}
             </div>`).join('')}
         </div>`).join('') : '<div style="color:#94a3b8;font-size:12px">Nenhum apontamento vinculado ainda.</div>'}
