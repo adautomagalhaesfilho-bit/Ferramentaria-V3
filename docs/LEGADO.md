@@ -52,7 +52,7 @@ Este documento descreve **o que existe agora** (para quem precisa mexer no códi
 | RG-18 diagnóstico | `diagnostico-meta.js` | |
 | RG-19 perfis | `app.js` (tela) + `usuario_ativo()`/`usuario_admin()` (banco) | perfis em uso: admin, gestor, supervisor, pcm, operador |
 | RG-21 criticidade A/B/C | `js/dominio-criticidade.js` (cálculo) + `js/pcm-criticidade-dados.js` e `js/pcm-criticidade.js` (aba Criticidade do PCM); parâmetros em Configurações (`crit_*` em `config_sistema`) | MTTR = `mttrTotal` de `confCalcular` (tempo somado, como na ficha) até a RG-16 ser liberada |
-| RG-22 estoque | `js/dominio-estoque.js` (regras) + `js/estoque.js` (tela e importação da planilha); tabelas `estoque_itens` e `estoque_execucoes` e função `estoque_publicar` (migração 0008); parâmetros `estoque_*` em Configurações | Rotina automática (leitura do ERP 2x e envio) ainda não existe: depende de computador e usuário de consulta no TI |
+| RG-22 estoque | `js/dominio-estoque.js` (regras) + `js/estoque.js` (tela e importação da planilha); `js/dominio-filtro-colunas.js` + `js/estoque-filtros.js` (filtro por coluna estilo Excel); tabelas `estoque_itens` e `estoque_execucoes` e função `estoque_publicar` (migração 0008); parâmetros `estoque_*` em Configurações | Rotina automática (leitura do ERP 2x e envio) ainda não existe: depende de computador e usuário de consulta no TI |
 | RG-20 auditoria | `registrarLog` (`auditoria.js`) → `log_alteracoes`; lançamentos: `db._logLancamento` (`supabase.js`); avisos de horário: `js/dominio-lancamento.js` + `_avisosHorarioForm` (`apontamentos.js`) | |
 
 ## 4. Custos e riscos conhecidos
