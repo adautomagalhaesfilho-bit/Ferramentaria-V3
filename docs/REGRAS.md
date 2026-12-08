@@ -175,6 +175,25 @@ Tela só de **consulta** do saldo dos itens (fresas e demais itens do almoxarifa
 
 **Caso de ouro.** Item R00E02147 (fresa topo), local AG, saldo 1 UN. Leitura 1 traz saldo 1 e leitura 2 traz saldo 1: **publica** saldo 1. Se a leitura 2 trouxesse saldo 2: **não publica**, tenta de novo; se continuar 1 x 2 nas 3 tentativas, a tela segue com o saldo anterior e o aviso de divergência.
 
+### RG-23 Itens do molde (ligação com o estoque) — padrão
+Na ficha de cada molde, uma lista dos itens de estoque que ele usa, para ver o saldo sem sair da ficha. É só **consulta**: não baixa, não reserva e não avisa nada.
+
+**O que se cadastra por linha:** o **código** do item e a **quantidade que o molde usa** (informativa). Nada mais: sem categoria por enquanto (a empresa decide com o uso se precisa categorizar).
+
+**Só itens do estoque.** O código escolhido tem que existir no Estoque da fábrica (RG-22): a escolha é por busca de código ou descrição, sem digitar item solto. Itens fora do estoque (peça sob medida, compra externa) ficam para uma etapa futura, separados como "itens fora do sistema".
+
+**O que aparece (vem do estoque, nunca é copiado):** código, descrição, unidade, **saldo** e quantidade que o molde usa. O saldo é a **soma** das linhas daquele código que ainda estão na lista do estoque (todos os locais e empresas); se nenhuma está mais na lista, soma as últimas conhecidas e avisa. O mesmo código não entra duas vezes no mesmo molde.
+
+**Atualização.** Como descrição e saldo vêm do estoque, mudam sozinhos a cada atualização do estoque; a ficha mostra a hora da última atualização do estoque.
+
+**Item que saiu do estoque.** Se o código ficar "fora da lista" (RG-22) ou deixar de existir, a linha continua no molde e mostra o aviso "fora da lista do estoque", com o último saldo conhecido.
+
+**Quem edita.** Quem tem permissão de editar a ficha do molde (RG-19); os demais só veem. Toda inclusão, troca de quantidade e remoção grava auditoria (RG-20). Remover uma linha apaga só a ligação, nunca o item do estoque.
+
+**Visão pelo item (consulta).** No estoque, ao abrir um item, lista os moldes que o usam.
+
+**Caso de ouro.** Molde PMX 2041 usa o item R00E02147, quantidade 2. O estoque tem R00E02147 local AG saldo 1 UN e local FE saldo 3 UN. A ficha mostra: R00E02147, usa 2, **saldo 4 UN**. Na próxima atualização, se AG passar a 0, mostra saldo 3. Se o item sumir da lista do estoque, mostra "fora da lista do estoque" com o saldo 3. Tentar incluir R00E02147 de novo no mesmo molde: não permite.
+
 ---
 
 ## 6. Diagnóstico e acompanhamento

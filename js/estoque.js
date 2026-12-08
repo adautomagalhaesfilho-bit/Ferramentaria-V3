@@ -2,7 +2,7 @@
 // 📦 ESTOQUE.JS — consulta de estoque da fábrica (REGRAS.md, RG-22). Só desenha; as regras ficam em dominio-estoque.js
 // ==========================================
 (function () {
-  var S = { itens: [], ultima: null, execs: [], busca: '', fora: false, filtros: {}, ordem: null };
+  var S = { itens: [], ultima: null, execs: [], busca: '', fora: false, filtros: {}, ordem: null, vinc: [] };
   var LIMITE_LINHAS = 1000;
   var q = function (id) {
     return document.getElementById(id);
@@ -15,6 +15,10 @@
     S.itens =
       (await db._get('estoque_itens', '', 'empresa,codigo,descricao,saldo,unidade,local,fornecedor,fora_da_lista')) ||
       [];
+    S.vinc =
+      (await db._get('molde_itens', '', 'job,codigo').catch(function () {
+        return [];
+      })) || [];
     S.execs = (await db._get('estoque_execucoes', 'order=executada_em.desc&limit=20', '*')) || [];
     var ok = S.execs.filter(function (e) {
       return e.resultado === 'confirmada';
@@ -45,6 +49,32 @@
     ['empresa', 'Empresa'],
     ['fornecedor', 'Fornecedor'],
   ];
+  // Visão pelo item (RG-23): quais moldes usam este código
+  function botaoMoldes(codigo) {
+    var n = moldeItensMoldesDoCodigo(S.vinc, codigo).length;
+    return n ? '<button class="est-fb est-mb" data-c="' + esc(codigo) + '">🔩 ' + n + '</button>' : '';
+  }
+  function abrirMoldes(codigo, btn) {
+    var velho = document.getElementById('estFiltroPop');
+    if (velho) velho.remove();
+    var pop = document.createElement('div');
+    pop.id = 'estFiltroPop';
+    pop.className = 'est-pop';
+    pop.innerHTML =
+      '<div style="font-weight:500;margin-bottom:4px">Moldes que usam ' +
+      esc(codigo) +
+      '</div>' +
+      moldeItensMoldesDoCodigo(S.vinc, codigo)
+        .map(function (j) {
+          return '<div class="est-pop-it">' + esc(j) + '</div>';
+        })
+        .join('') +
+      '<div class="est-pop-rod"><button class="btn-secondary" onclick="this.closest(\'#estFiltroPop\').remove()">Fechar</button></div>';
+    document.body.appendChild(pop);
+    var r = btn.getBoundingClientRect();
+    pop.style.top = r.bottom + 4 + 'px';
+    pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 270)) + 'px';
+  }
   function baseItens() {
     return S.itens.filter(function (i) {
       return S.fora || !i.fora_da_lista;
@@ -105,6 +135,8 @@
           '</td><td>' +
           esc(i.fornecedor) +
           '</td><td>' +
+          botaoMoldes(i.codigo) +
+          '</td><td>' +
           (i.fora_da_lista ? 'fora da lista' : '') +
           '</td></tr>'
         );
@@ -129,8 +161,8 @@
     q('estTab').innerHTML =
       '<table class="est-tab"><thead><tr>' +
       cabecalho() +
-      '<th></th></tr></thead><tbody>' +
-      (corpo || '<tr><td colspan="8">Nenhum item encontrado.</td></tr>') +
+      '<th>Moldes</th><th></th></tr></thead><tbody>' +
+      (corpo || '<tr><td colspan="9">Nenhum item encontrado.</td></tr>') +
       '</tbody></table>' +
       (lista.length > LIMITE_LINHAS
         ? '<p style="font-size:12px;color:#5a6a7b">Mostrando ' +
@@ -223,6 +255,8 @@
       '.est-pop-aviso{font-size:11px;color:#5a6a7b;margin:4px 0}' +
       '.est-pop-rod{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}</style>';
     q('estTab').onclick = function (e) {
+      var m = e.target.closest && e.target.closest('.est-mb');
+      if (m) return abrirMoldes(m.getAttribute('data-c'), m);
       var b = e.target.closest && e.target.closest('.est-fb');
       if (b) abrirFiltro(Number(b.getAttribute('data-n')), b);
     };
