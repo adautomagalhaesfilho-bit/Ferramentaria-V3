@@ -36,6 +36,10 @@ function configFormDe(C) {
     critDiasB: C.criticidade.diasB,
     critBico: C.criticidade.atividadesBico.join(', '),
     critAlinhamento: C.criticidade.atividadeAlinhamento,
+    estHorarios: C.estoque.horarios.join(', '),
+    estTentativas: C.estoque.tentativas,
+    estIntervalo: C.estoque.intervaloMin,
+    estHoras: C.estoque.horasDesatualizado,
   };
 }
 
@@ -82,6 +86,14 @@ function configValidar(f, nomesTurnos) {
   if (db === null || db < 0 || db > 366) erros.push('Criticidade: dias montado para classe B de 0 a 366.');
   if (!_cfLista(f.critBico).length) erros.push('Criticidade: informe ao menos uma atividade de bico valvulado.');
   if (!String(f.critAlinhamento || '').trim()) erros.push('Criticidade: informe a atividade de alinhamento.');
+  const hs = _cfLista(f.estHorarios);
+  if (!hs.length || !hs.every((h) => /^([01]\d|2[0-3]):[0-5]\d$/.test(h)))
+    erros.push('Estoque: horários no formato HH:MM, separados por vírgula (ex.: 07:00, 12:00, 16:00).');
+  [['estTentativas', 'tentativas de conferência', 1, 10], ['estIntervalo', 'intervalo entre tentativas (min)', 0, 60],
+   ['estHoras', 'horas para "desatualizado"', 1, 72]].forEach(([k, nome, mi, ma]) => {
+    const n = _cfInt(f[k]);
+    if (n === null || n < mi || n > ma) erros.push('Estoque: ' + nome + ' de ' + mi + ' a ' + ma + '.');
+  });
   return erros;
 }
 
@@ -112,6 +124,10 @@ function configLinhas(f) {
     crit_dias_b: String(Number(f.critDiasB)),
     crit_atividades_bico: JSON.stringify(_cfLista(f.critBico)),
     crit_atividade_alinhamento: String(f.critAlinhamento).trim(),
+    estoque_horarios: JSON.stringify(_cfLista(f.estHorarios)),
+    estoque_tentativas: String(Number(f.estTentativas)),
+    estoque_intervalo_min: String(Number(f.estIntervalo)),
+    estoque_horas_desatualizado: String(Number(f.estHoras)),
   };
   if (f.rodizioInicio) linhas.rodizio_start = f.rodizioInicio;
   if (f.rodizioTurma) linhas.rodizio_turma_start = f.rodizioTurma;

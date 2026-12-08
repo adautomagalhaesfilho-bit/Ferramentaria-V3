@@ -1,0 +1,79 @@
+// ==========================================
+// DOMÍNIO — estoque da fábrica (REGRAS.md, RG-22). Código puro: sem tela e sem banco.
+// Só código, descrição, saldo, unidade, local e fornecedor. Preço e custo nunca entram.
+// ==========================================
+function _estTexto(v) {
+  return v === null || v === undefined ? '' : String(v).trim();
+}
+
+// Aceita 1, "1", "1,5" e "1.234,5" (formato brasileiro)
+function estoqueNumero(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  var t = _estTexto(v);
+  if (!t) return null;
+  if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+  var n = Number(t);
+  return isFinite(n) ? n : null;
+}
+
+// Linhas da planilha (objetos com o cabeçalho como chave) -> itens. A planilha repete o item quando ele tem
+// vários pedidos/notas; itens iguais (código + local) viram um só. Saldos diferentes para o mesmo item = conflito.
+function estoqueNormalizarLinhas(linhas) {
+  var porChave = {},
+    itens = [],
+    conflitos = [],
+    semCodigo = 0;
+  (linhas || []).forEach(function (l) {
+    var c = {};
+    Object.keys(l).forEach(function (k) {
+      c[_estTexto(k).toLowerCase()] = l[k];
+    });
+    var codigo = _estTexto(c['id'] || c['codigo'] || c['código']);
+    var saldo = estoqueNumero(c['saldo']);
+    if (!codigo || saldo === null) {
+      semCodigo++;
+      return;
+    }
+    var item = {
+      codigo: codigo,
+      descricao: _estTexto(c['produto'] || c['descricao'] || c['descrição']),
+      saldo: saldo,
+      unidade: _estTexto(c['unidade']),
+      local: _estTexto(c['local']),
+      fornecedor: _estTexto(c['fornecedor']),
+    };
+    var chave = item.codigo + '|' + item.local;
+    if (!porChave[chave]) {
+      porChave[chave] = item;
+      itens.push(item);
+      return;
+    }
+    if (porChave[chave].saldo !== item.saldo) conflitos.push(item.codigo);
+    if (!porChave[chave].fornecedor && item.fornecedor) porChave[chave].fornecedor = item.fornecedor;
+  });
+  return { itens: itens, conflitos: conflitos, ignoradas: semCodigo };
+}
+
+// Duas leituras são iguais quando têm os mesmos itens (código + local) com os mesmos saldos
+function estoqueLeiturasIguais(a, b) {
+  if (a.length !== b.length) return false;
+  var mapa = {};
+  a.forEach(function (i) {
+    mapa[i.codigo + '|' + (i.local || '')] = i.saldo;
+  });
+  return b.every(function (i) {
+    var k = i.codigo + '|' + (i.local || '');
+    return k in mapa && mapa[k] === i.saldo;
+  });
+}
+
+// 'sem-dados' | 'ok' | 'desatualizado' (mais de horasLimite sem atualização confirmada)
+function estoqueSituacao(ultimaConfirmadaEm, agora, horasLimite) {
+  if (!ultimaConfirmadaEm) return 'sem-dados';
+  var horas = (new Date(agora).getTime() - new Date(ultimaConfirmadaEm).getTime()) / 3600000;
+  return horas > horasLimite ? 'desatualizado' : 'ok';
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { estoqueNormalizarLinhas, estoqueLeiturasIguais, estoqueSituacao, estoqueNumero };
+}

@@ -110,6 +110,7 @@ var _mapaTelaEl = {
   ram:          'telaRAM',
   pendencias:   'telaPendencias',
   copos:        'telaCopos',
+  estoque:      'telaEstoque',
   auditoria:    'telaAuditoria',
   fichaFuncionario: 'telaFichaFuncionario',
   competencias: 'telaCompetencias',
@@ -137,6 +138,7 @@ var _mapaTitulos = {
   ram:          'RAM — Registros de Alteração/Modificação',
   pendencias:   'Pendências — Controle Interno',
   copos:        'Copos (Gate Insert) — Estoque',
+  estoque:      'Estoque da fábrica',
   auditoria:    'Log de Alterações',
   fichaFuncionario: 'Ficha do Funcionário',
   competencias: 'Matriz de Competência',
@@ -177,6 +179,7 @@ function _irParaSemHistory(tela, elMenu) {
     else if (tela === 'ram')          { inicializarPainelRAM(); }
     else if (tela === 'pendencias')   { inicializarPainelPendenciasDedicado(); }
     else if (tela === 'copos')        { inicializarPainelCopos(); }
+    else if (tela === 'estoque')      { inicializarEstoque(); }
     else if (tela === 'auditoria')    { carregarLogAlteracoes(); }
     else if (tela === 'competencias') { if (typeof inicializarCompetencias==='function') inicializarCompetencias(); }
     else if (tela === 'programacaoFerias') { if (typeof inicializarProgramacaoFerias==='function') inicializarProgramacaoFerias(); }
