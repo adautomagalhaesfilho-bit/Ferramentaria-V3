@@ -2,8 +2,8 @@
 // 📦 ESTOQUE.JS — consulta de estoque da fábrica (REGRAS.md, RG-22). Só desenha; as regras ficam em dominio-estoque.js
 // ==========================================
 (function () {
-  var S = { itens: [], ultima: null, execs: [], busca: '', fora: false };
-  var LIMITE_LINHAS = 500;
+  var S = { itens: [], ultima: null, execs: [], busca: '', fora: false, filtros: {}, ordem: null };
+  var LIMITE_LINHAS = 1000;
   var q = function (id) {
     return document.getElementById(id);
   };
@@ -36,12 +36,53 @@
     return partes.join(' &nbsp;·&nbsp; ');
   }
 
+  var COLUNAS = [
+    ['codigo', 'Código'],
+    ['descricao', 'Descrição'],
+    ['saldo', 'Saldo', true],
+    ['unidade', 'Un.'],
+    ['local', 'Local'],
+    ['empresa', 'Empresa'],
+    ['fornecedor', 'Fornecedor'],
+  ];
+  function baseItens() {
+    return S.itens.filter(function (i) {
+      return S.fora || !i.fora_da_lista;
+    });
+  }
+  function cabecalho() {
+    return COLUNAS.map(function (c, n) {
+      var ativo = S.filtros[c[0]] ? ' ativo' : '';
+      var seta = S.ordem && S.ordem.col === c[0] ? (S.ordem.dir === 'asc' ? ' ↑' : ' ↓') : '';
+      return (
+        '<th>' + c[1] + seta + ' <button class="est-fb' + ativo + '" data-n="' + n + '" title="Filtrar">▼</button></th>'
+      );
+    }).join('');
+  }
+  function abrirFiltro(n, btn) {
+    var c = COLUNAS[n];
+    estFiltroAbrir({
+      col: c[0],
+      titulo: c[1],
+      numerica: !!c[2],
+      ancora: btn,
+      itens: baseItens(),
+      filtros: S.filtros,
+      aoAplicar: function (marcados, ordem) {
+        if (ordem) S.ordem = ordem;
+        else if (marcados === null) delete S.filtros[c[0]];
+        else S.filtros[c[0]] = marcados;
+        desenhar();
+      },
+    });
+  }
+
   function desenhar() {
     var t = S.busca.trim().toLowerCase();
-    var lista = S.itens.filter(function (i) {
-      if (i.fora_da_lista && !S.fora) return false;
+    var lista = filtroAplicar(baseItens(), S.filtros).filter(function (i) {
       return !t || (i.codigo + ' ' + (i.descricao || '') + ' ' + (i.fornecedor || '')).toLowerCase().indexOf(t) >= 0;
     });
+    if (S.ordem) lista = filtroOrdenar(lista, S.ordem.col, S.ordem.dir);
     q('estAviso').innerHTML = aviso();
     var corpo = lista
       .slice(0, LIMITE_LINHAS)
@@ -69,9 +110,26 @@
         );
       })
       .join('');
+    var filtrando = Object.keys(S.filtros).length > 0 || t;
+    q('estContagem').innerHTML =
+      (filtrando
+        ? '<b>' + lista.length + '</b> de ' + baseItens().length + ' registros encontrados'
+        : baseItens().length + ' registros') +
+      (filtrando ? ' · <a href="#" id="estLimparTudo">Limpar todos os filtros</a>' : '');
+    var lt = q('estLimparTudo');
+    if (lt)
+      lt.onclick = function (e) {
+        e.preventDefault();
+        S.filtros = {};
+        S.ordem = null;
+        S.busca = '';
+        q('estBusca').value = '';
+        desenhar();
+      };
     q('estTab').innerHTML =
-      '<table class="est-tab"><thead><tr><th>Código</th><th>Descrição</th><th>Saldo</th><th>Un.</th>' +
-      '<th>Local</th><th>Empresa</th><th>Fornecedor</th><th></th></tr></thead><tbody>' +
+      '<table class="est-tab"><thead><tr>' +
+      cabecalho() +
+      '<th></th></tr></thead><tbody>' +
       (corpo || '<tr><td colspan="8">Nenhum item encontrado.</td></tr>') +
       '</tbody></table>' +
       (lista.length > LIMITE_LINHAS
@@ -150,8 +208,24 @@
       '</div><div class="card"><div id="estAviso" style="margin-bottom:10px"></div><div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px">' +
       '<input type="text" id="estBusca" placeholder="Buscar por código, descrição ou fornecedor..." style="width:340px">' +
       '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="estFora"> mostrar itens fora da lista</label></div>' +
+      '<div id="estContagem" style="font-size:12px;color:#5a6a7b;margin-bottom:6px"></div>' +
       '<div id="estTab" style="overflow:auto"></div></div>' +
-      '<style>.est-tab{width:100%;border-collapse:collapse;font-size:13px}.est-tab th,.est-tab td{padding:6px 8px;border-bottom:1px solid #e5e9ee;text-align:left}</style>';
+      '<style>.est-tab{width:100%;border-collapse:collapse;font-size:13px}.est-tab th,.est-tab td{padding:6px 8px;border-bottom:1px solid #e5e9ee;text-align:left}' +
+      '.est-tab th{white-space:nowrap;position:sticky;top:0;background:#f4f6f8}' +
+      '.est-fb{border:1px solid #c5ccd4;background:#fff;border-radius:3px;font-size:9px;padding:1px 4px;cursor:pointer;color:#555}' +
+      '.est-fb.ativo{background:#cfe3ff;border-color:#2f6fd0;color:#1a4fa0}' +
+      '.est-pop{position:fixed;z-index:9999;width:260px;background:#fff;border:1px solid #b9c2cc;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:13px;padding:6px}' +
+      '.est-pop hr{border:0;border-top:1px solid #e1e5ea;margin:4px 0}' +
+      '.est-pop-it{padding:5px 8px;cursor:pointer}.est-pop-it:hover{background:#e8f0fb}.est-pop-it.off{color:#aaa;cursor:default}' +
+      '.est-pop-busca{width:100%;box-sizing:border-box;margin:4px 0}' +
+      '.est-pop-lista{max-height:220px;overflow:auto;border:1px solid #d7dce2;padding:4px}' +
+      '.est-pop-lista label{display:flex;gap:6px;align-items:center;padding:2px 0;cursor:pointer}' +
+      '.est-pop-aviso{font-size:11px;color:#5a6a7b;margin:4px 0}' +
+      '.est-pop-rod{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}</style>';
+    q('estTab').onclick = function (e) {
+      var b = e.target.closest && e.target.closest('.est-fb');
+      if (b) abrirFiltro(Number(b.getAttribute('data-n')), b);
+    };
     q('estBusca').oninput = function (e) {
       S.busca = e.target.value;
       desenhar();
