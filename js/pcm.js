@@ -219,9 +219,10 @@ async function carregarPCM() {
     const jobsNaFerramentaria = _dadosPCM.filter(m => m.localizacao === 'Na Ferramentaria');
     await Promise.all(jobsNaFerramentaria.map(async m => {
       try {
+        const [fj, fm] = [await moldeFiltro(m.job), await moldeFiltro(m.job, 'molde')];
         const [ultFerr, ultProd] = await Promise.all([
-          db._get('lancamentos', 'job=eq.' + encodeURIComponent(m.job) + '&order=data.desc&limit=1', 'data'),
-          db._get('prod_lancamentos', 'molde=eq.' + encodeURIComponent(m.job) + '&order=data.desc&limit=1', 'data')
+          db._get('lancamentos', fj + '&order=data.desc&limit=1', 'data'),
+          db._get('prod_lancamentos', fm + '&order=data.desc&limit=1', 'data')
         ]);
         const dataFerr = ultFerr && ultFerr[0] ? ultFerr[0].data : null;
         const dataProd = ultProd && ultProd[0] ? ultProd[0].data : null;
@@ -855,7 +856,7 @@ async function abrirModalHistoricoLoc(job) {
 
   try {
     const hist = await db._get('molde_localizacao_historico',
-      'job=eq.' + encodeURIComponent(job) + '&order=movido_em.desc', '*');
+      (await moldeFiltro(job)) + '&order=movido_em.desc', '*');
     const el = document.getElementById('histLocConteudo');
     if (!hist || !hist.length) {
       el.innerHTML = '<div class="empty-state" style="padding:20px">Nenhuma movimentação registrada.</div>';
@@ -898,7 +899,7 @@ function fecharModalHistoricoLoc() {
 // ==========================================
 async function carregarPendencias(job) {
   return await db._get('molde_pendencias',
-    'job=eq.' + encodeURIComponent(job) + '&order=criado_em.asc', '*');
+    (await moldeFiltro(job)) + '&order=criado_em.asc', '*');
 }
 
 async function ciclarCriticidadePendencia(id, job, atual) {

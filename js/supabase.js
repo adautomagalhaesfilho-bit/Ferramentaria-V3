@@ -396,7 +396,7 @@ const db = {
   },
 
   buscarDescricaoJob: async function(job, maquina) {
-    let filtro = 'setor=eq.Usinagem&job=eq.' + encodeURIComponent(job) + '&order=data.desc,hora_fim.desc&limit=1';
+    let filtro = 'setor=eq.Usinagem&' + (await moldeFiltro(job)) + '&order=data.desc,hora_fim.desc&limit=1';
     if (maquina && maquina !== 'Sem Máquina') filtro += '&maquina=eq.' + encodeURIComponent(maquina);
     const res = await db._get('lancamentos', filtro, 'descricao');
     return res && res.length > 0 ? res[0].descricao : '';
@@ -730,7 +730,7 @@ const db = {
   },
 
   salvarLocalizacao: async function(dados) {
-    const existe = await db._get('molde_localizacao', 'job=eq.' + encodeURIComponent(dados.job), 'id');
+    const existe = await db._get('molde_localizacao', await moldeFiltro(dados.job), 'id');
     const payload = {
       job:            dados.job,
       localizacao:    dados.localizacao,
@@ -741,7 +741,7 @@ const db = {
       atualizado_por: dados.atualizado_por || null
     };
     if (existe && existe.length > 0) {
-      return await db._patch('molde_localizacao', 'job=eq.' + encodeURIComponent(dados.job), payload);
+      return await db._patch('molde_localizacao', await moldeFiltro(dados.job), payload);
     } else {
       return await db._post('molde_localizacao', payload);
     }
