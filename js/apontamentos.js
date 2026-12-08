@@ -448,7 +448,7 @@ async function _atualizarSeletorCopo(job) {
   if (!grupo || !sel) return;
   if (!job) { grupo.style.display = 'none'; sel.innerHTML = '<option value="">Selecione...</option>'; return; }
   try {
-    const proprios = await db._get('copos', 'job=eq.'+encodeURIComponent(job)+'&ativo=eq.true', '*');
+    const proprios = await db._get('copos', (await moldeFiltro(job))+'&ativo=eq.true', '*');
     let compativeis = [];
     for (const c of (proprios||[])) {
       if (typeof buscarCoposCompativeis === 'function') compativeis = compativeis.concat(await buscarCoposCompativeis(c.id));

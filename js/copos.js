@@ -342,7 +342,7 @@ async function _verificarEstoqueMinimoEAlertar(copo) {
     if (total >= minimo) return;
 
     const textoAlerta = `Copo ${copo.codigo} abaixo do estoque mínimo (${total}/${minimo}) — fabricar ou usinar recuperado`;
-    const existentes = await db._get('molde_pendencias', 'job=eq.'+encodeURIComponent(copo.job)+'&concluido=eq.false', 'texto');
+    const existentes = await db._get('molde_pendencias', (await moldeFiltro(copo.job))+'&concluido=eq.false', 'texto');
     const jaExiste = (existentes||[]).some(p => p.texto.startsWith(`Copo ${copo.codigo} abaixo do estoque mínimo`));
     if (jaExiste) return;
 
