@@ -73,7 +73,7 @@ async function salvarAnexoMolde(job, tipo, url, descricao, setorOrigem, lancamen
 }
 
 async function buscarAnexosMolde(job) {
-  const lista = await db._get('molde_anexos', 'job=eq.' + encodeURIComponent(job) + '&order=criado_em.desc', '*');
+  const lista = await db._get('molde_anexos', await moldeFiltro(job) + '&order=criado_em.desc', '*');
   return await assinarUrlsAnexos(lista);
 }
 

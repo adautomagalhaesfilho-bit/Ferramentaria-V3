@@ -16,7 +16,7 @@ function _diasDesdeMapeamento(dataMapeamento) {
 }
 
 async function buscarMapeamentosCalcos(job) {
-  return await db._get('molde_mapeamento_calcos', 'job=eq.' + encodeURIComponent(job) + '&order=data_mapeamento.desc,criado_em.desc', '*');
+  return await db._get('molde_mapeamento_calcos', await moldeFiltro(job) + '&order=data_mapeamento.desc,criado_em.desc', '*');
 }
 
 // ==========================================
