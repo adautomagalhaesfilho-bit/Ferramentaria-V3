@@ -594,7 +594,7 @@ async function renderizarListaFeriasAno(registros) {
       <div style="display:flex;align-items:center;gap:10px;flex:1">
         <span style="width:10px;height:10px;border-radius:50%;background:${esc(cor.cor)};display:inline-block"></span>
         <div>
-          <div style="font-size:13px;font-weight:600;color:#1e3a5f">${esc(r.funcionario)}</div>
+          <div style="font-size:13px;font-weight:600;color:#1e3a5f">${typeof nomeTecnicoClicavel==='function'?nomeTecnicoClicavel(r.funcionario):esc(r.funcionario)}</div>
           <div style="font-size:11px;color:#94a3b8">${esc(f?.setor||'—')}${(f?.turno==='Turma A'||f?.turno==='Turma B')?` · <b style="color:${_TURMAS_FERIAS[f.turno].cor}">${f.turno}</b>`:''} · ${r.inicio.split('-').reverse().join('/')} a ${r.fim.split('-').reverse().join('/')} · ${esc(dias)} dias ${esc(saldoTxt?'· '+saldoTxt:'')}</div>
           ${diasFaltando}
         </div>

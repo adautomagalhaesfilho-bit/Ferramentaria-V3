@@ -138,7 +138,7 @@ function renderizarApontamentosPorMaquina() {
     const ico = icoStatus(item.status);
     const stTxt = `<span style="color:${esc(cor)};font-weight:600;font-size:12px">${esc(ico)} ${esc(item.status||'Em andamento')}</span>`;
     const hr  = esc(item.horaInicio||'—') + ' às ' + (item.horaFim ? esc(item.horaFim) : '<span style="color:#f59e0b">⏳</span>');
-    const job = item.job ? `<b>${esc(item.job)}</b>` : '<span style="color:#aaa">—</span>';
+    const job = item.job ? `<b>${typeof moldeClicavel==='function'?moldeClicavel(item.job):esc(item.job)}</b>` : '<span style="color:#aaa">—</span>';
     const tecnico = typeof nomeTecnicoClicavel==='function' ? nomeTecnicoClicavel(item.funcionario) : esc(item.funcionario||'<span style="color:#94a3b8">— sem operador</span>');
     const tipoTxt = item.tipo==='Parada de Máquina' ? `🔴 Parada — ${item.motivo||'—'}` : (item.tipo||'—');
     const acoes = podeEditar()
@@ -232,7 +232,7 @@ function renderizarApontamentos() {
          <button class="btn-danger" style="padding:4px 8px;font-size:11px" onclick="excluirApontamentoConfirm(${_setorAtivo==='Bancada'?JSON.stringify(item._ids||[item.id]).replace(/"/g,"'"):item.id})">🗑️</button>`
       : '';
 
-    const job = item.job ? `<b>${esc(item.job)}</b>` : '<span style="color:#aaa">—</span>';
+    const job = item.job ? `<b>${typeof moldeClicavel==='function'?moldeClicavel(item.job):esc(item.job)}</b>` : '<span style="color:#aaa">—</span>';
     const hr  = esc(item.horaInicio||'—') + ' às ' + (item.horaFim ? esc(item.horaFim) : '<span style="color:#f59e0b">⏳</span>');
 
     let badgeCopo = '';

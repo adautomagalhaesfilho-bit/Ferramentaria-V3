@@ -89,7 +89,7 @@ function renderizarProducao() {
     return `<tr>
       <td style="font-size:12px"><b>${dataFmt}</b></td>
       <td><b>${esc(l.injetora)}</b></td>
-      <td>${l.molde?`<b>${esc(l.molde)}</b>`:'—'}</td>
+      <td>${l.molde?`<b>${typeof moldeClicavel==='function'?moldeClicavel(l.molde):esc(l.molde)}</b>`:'—'}</td>
       <td>
         <span style="background:${esc(corT)}20;color:${esc(corT)};padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700">${esc(l.tipo)}</span>
         <div style="font-size:12px;margin-top:3px">${esc(l.atividade||'—')}</div>

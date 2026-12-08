@@ -115,7 +115,7 @@ async function renderizarHistoricoNaFicha(nome, containerId) {
       html += `<tr>
         <td><b>${l.data?l.data.split('-').reverse().join('/'):'—'}</b></td>
         <td><span style="color:${esc(cors[l.setor]||'#64748b')};font-weight:600;font-size:12px">${esc(icos[l.setor]||'🏭')} ${esc(l.setor)}</span></td>
-        <td style="font-size:12px">${esc(l.job||'—')}</td>
+        <td style="font-size:12px">${typeof moldeClicavel==='function'?moldeClicavel(l.job):esc(l.job||'—')}</td>
         <td style="font-size:12px">${esc(l.tipo||'—')}</td>
         <td style="color:#10b981;font-weight:700">${esc(fmtMin(l.minutos||0))}</td>
       </tr>`;

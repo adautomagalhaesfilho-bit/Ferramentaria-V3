@@ -66,7 +66,9 @@
       '</div>' +
       moldeItensMoldesDoCodigo(S.vinc, codigo)
         .map(function (j) {
-          return '<div class="est-pop-it">' + esc(j) + '</div>';
+          return (
+            '<div class="est-pop-it">' + (typeof moldeClicavel === 'function' ? moldeClicavel(j) : esc(j)) + '</div>'
+          );
         })
         .join('') +
       '<div class="est-pop-rod"><button class="btn-secondary" onclick="this.closest(\'#estFiltroPop\').remove()">Fechar</button></div>';
