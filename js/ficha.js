@@ -328,6 +328,7 @@ function renderizarFicha(job, res) {
   }, 100);
 
   renderizarTimeline(hist, lancs, res.pendencias||[], res.localizacao||null, res.histLoc||[]);
+  if (typeof fichaSecoesAplicar === 'function') fichaSecoesAplicar();
   if (typeof confiabilidadeRenderizar === 'function') confiabilidadeRenderizar(job);
   renderizarTabelaFicha(_lancsFicha, _lancsProdFicha);
 }
