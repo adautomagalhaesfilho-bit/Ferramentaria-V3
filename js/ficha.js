@@ -331,6 +331,7 @@ function renderizarFicha(job, res) {
 
   renderizarTimeline(hist, lancs, res.pendencias||[], res.localizacao||null, res.histLoc||[]);
   if (typeof fichaItensIniciar==='function') fichaItensIniciar(job);
+  if (typeof fichaSecoesAplicar === 'function') fichaSecoesAplicar();
   if (typeof confiabilidadeRenderizar === 'function') confiabilidadeRenderizar(job);
   renderizarTabelaFicha(_lancsFicha, _lancsProdFicha);
 }

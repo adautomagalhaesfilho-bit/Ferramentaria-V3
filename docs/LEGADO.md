@@ -21,7 +21,7 @@ Este documento descreve **o que existe agora** (para quem precisa mexer no códi
 | Dashboard (meta, ocupação, refeição, turnos) | `js/dashboard.js` |
 | Diagnóstico da meta | `js/diagnostico-meta.js` |
 | Confiabilidade do molde | `js/confiabilidade.js` |
-| Ficha do molde | `js/ficha.js` |
+| Ficha do molde | `js/ficha.js` + `js/ficha-secoes.js` (seções minimizadas, abre/fecha pelo título) |
 | PCM e indicadores | `js/pcm.js`, `js/pcm-indicadores.js` |
 | RH | `js/rh.js` |
 | Banco de horas | `js/banco-horas.js`, `js/dominio-banco-horas.js` |
