@@ -3,7 +3,7 @@
 // ==========================================
 (function () {
   var S = { itens: [], ultima: null, execs: [], busca: '', fora: false };
-  var LIMITE_LINHAS = 200;
+  var LIMITE_LINHAS = 500;
   var q = function (id) {
     return document.getElementById(id);
   };
@@ -13,7 +13,8 @@
 
   async function carregar() {
     S.itens =
-      (await db._get('estoque_itens', '', 'codigo,descricao,saldo,unidade,local,fornecedor,fora_da_lista')) || [];
+      (await db._get('estoque_itens', '', 'empresa,codigo,descricao,saldo,unidade,local,fornecedor,fora_da_lista')) ||
+      [];
     S.execs = (await db._get('estoque_execucoes', 'order=executada_em.desc&limit=20', '*')) || [];
     var ok = S.execs.filter(function (e) {
       return e.resultado === 'confirmada';
@@ -59,6 +60,8 @@
           '</td><td>' +
           esc(i.local) +
           '</td><td>' +
+          esc(i.empresa) +
+          '</td><td>' +
           esc(i.fornecedor) +
           '</td><td>' +
           (i.fora_da_lista ? 'fora da lista' : '') +
@@ -68,8 +71,8 @@
       .join('');
     q('estTab').innerHTML =
       '<table class="est-tab"><thead><tr><th>Código</th><th>Descrição</th><th>Saldo</th><th>Un.</th>' +
-      '<th>Local</th><th>Fornecedor</th><th></th></tr></thead><tbody>' +
-      (corpo || '<tr><td colspan="7">Nenhum item encontrado.</td></tr>') +
+      '<th>Local</th><th>Empresa</th><th>Fornecedor</th><th></th></tr></thead><tbody>' +
+      (corpo || '<tr><td colspan="8">Nenhum item encontrado.</td></tr>') +
       '</tbody></table>' +
       (lista.length > LIMITE_LINHAS
         ? '<p style="font-size:12px;color:#5a6a7b">Mostrando ' +

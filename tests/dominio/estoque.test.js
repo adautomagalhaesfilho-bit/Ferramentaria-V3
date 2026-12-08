@@ -19,6 +19,7 @@ test('preço, custo e colunas de pedido/nota nunca entram nos itens', () => {
   assert.deepStrictEqual(Object.keys(r.itens[0]).sort(), [
     'codigo',
     'descricao',
+    'empresa',
     'fornecedor',
     'local',
     'saldo',
@@ -78,4 +79,16 @@ test('acha a tabela em qualquer aba e em qualquer linha de cabeçalho', () => {
     ['R00E02147', 'R00E01481'],
   );
   assert.strictEqual(e.estoqueAcharTabela([{ nome: 'X', matriz: [['a', 'b']] }]), null);
+});
+
+test('mesmo item em empresas diferentes são linhas diferentes, cada uma com o seu saldo (sem conflito)', () => {
+  const r = e.estoqueNormalizarLinhas([
+    linha('E00B00203', 0, { Empresa: '010101' }),
+    linha('E00B00203', 24, { Empresa: '020101' }),
+  ]);
+  assert.strictEqual(r.itens.length, 2);
+  assert.strictEqual(r.conflitos.length, 0);
+  const a = e.estoqueNormalizarLinhas([linha('X', 1, { Empresa: '010101' })]).itens;
+  const b = e.estoqueNormalizarLinhas([linha('X', 1, { Empresa: '020101' })]).itens;
+  assert.ok(!e.estoqueLeiturasIguais(a, b));
 });

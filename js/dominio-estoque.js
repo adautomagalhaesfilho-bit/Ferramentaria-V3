@@ -43,6 +43,7 @@ function estoqueNormalizarLinhas(linhas) {
       return;
     }
     var item = {
+      empresa: _estTexto(c['empresa']),
       codigo: codigo,
       descricao: _estTexto(c['produto'] || c['descricao'] || c['descrição']),
       saldo: saldo,
@@ -50,7 +51,7 @@ function estoqueNormalizarLinhas(linhas) {
       local: _estTexto(c['local']),
       fornecedor: _estTexto(c['fornecedor'] || _estPorParte(c, 'fornec')),
     };
-    var chave = item.codigo + '|' + item.local;
+    var chave = item.empresa + '|' + item.codigo + '|' + item.local;
     if (!porChave[chave]) {
       porChave[chave] = item;
       itens.push(item);
@@ -91,10 +92,10 @@ function estoqueLeiturasIguais(a, b) {
   if (a.length !== b.length) return false;
   var mapa = {};
   a.forEach(function (i) {
-    mapa[i.codigo + '|' + (i.local || '')] = i.saldo;
+    mapa[(i.empresa || '') + '|' + i.codigo + '|' + (i.local || '')] = i.saldo;
   });
   return b.every(function (i) {
-    var k = i.codigo + '|' + (i.local || '');
+    var k = (i.empresa || '') + '|' + i.codigo + '|' + (i.local || '');
     return k in mapa && mapa[k] === i.saldo;
   });
 }
