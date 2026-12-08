@@ -531,6 +531,7 @@ async function abrirFormJob() {
   if (!nome||!nome.trim()) return;
   try {
     const res = await db._post('jobs',{nome:nome.trim(),ativo:true});
+    if (typeof moldeRefLimpar==='function') moldeRefLimpar();
     toast('Adicionado!','sucesso');
     if (_listas) _listas.jobs=(_listas.jobs||[]).concat(nome.trim());
     inicializarAutocompletes(); carregarJobsAdmin();
@@ -593,6 +594,7 @@ async function salvarEdicaoJob(id) {
   if (novasCavidades !== null && novasCavidades < 1) return toast('Número de cavidades deve ser pelo menos 1.','erro');
   try {
     await db._patch('jobs', 'id=eq.'+id, { nome: novoNome, ativo: novoAtivo, num_cavidades: novasCavidades, sistema_injecao: novoSistema, num_projeto_injecao: novoProjeto });
+    if (typeof moldeRefLimpar==='function') moldeRefLimpar();
     if (job.nome !== novoNome) await registrarLog('jobs', id, 'editar', 'nome', job.nome, novoNome);
     if (job.ativo !== novoAtivo) await registrarLog('jobs', id, 'editar', 'ativo', job.ativo?'Ativo':'Inativo', novoAtivo?'Ativo':'Inativo');
     if ((job.num_cavidades||null) !== novasCavidades) await registrarLog('jobs', id, 'editar', 'num_cavidades', job.num_cavidades||'—', novasCavidades||'—');

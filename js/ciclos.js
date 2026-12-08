@@ -66,7 +66,7 @@ async function ciclosAtualizar(ctx) {
     _ciclosJobBuscado[ctx] = job; _ciclosUltima[ctx] = undefined;
     if (dica) dica.innerHTML = 'Buscando a última leitura…';
     try {
-      const r = await db._get('molde_contador_ciclos', 'job=eq.' + encodeURIComponent(job) + '&order=data.desc,id.desc&limit=1', '*');
+      const r = await db._get('molde_contador_ciclos', await moldeFiltro(job) + '&order=data.desc,id.desc&limit=1', '*');
       if (_ciclosJobBuscado[ctx] !== job) return;   // trocou de molde enquanto buscava
       _ciclosUltima[ctx] = (r && r[0]) || null;
     } catch (e) { _ciclosUltima[ctx] = null; console.error(e); }

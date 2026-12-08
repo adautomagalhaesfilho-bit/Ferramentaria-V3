@@ -441,11 +441,11 @@ const db = {
   },
 
   historicoStatusJob: async function(job) {
-    return await db._get('status_jobs', 'job=eq.' + encodeURIComponent(job) + '&order=intervencao.asc', '*');
+    return await db._get('status_jobs', await moldeFiltro(job) + '&order=intervencao.asc', '*');
   },
 
   salvarStatusJob: async function(job, status, descricao, dataFim) {
-    const hist = await db._get('status_jobs', 'job=eq.' + encodeURIComponent(job) + '&order=intervencao.desc&limit=1', '*');
+    const hist = await db._get('status_jobs', await moldeFiltro(job) + '&order=intervencao.desc&limit=1', '*');
     const hoje = hojeLocal();
     if (hist && hist.length > 0) {
       const ultimo = hist[0];
@@ -461,14 +461,14 @@ const db = {
 
   buscarFicha: async function(job) {
     const [lancamentos, statusHistory, localizacao, pendencias, histLoc, jobRow, anexos, verificacoesPeso] = await Promise.all([
-      db._get('lancamentos', 'job=eq.' + encodeURIComponent(job) + '&order=data.asc', '*'),
+      db._get('lancamentos', await moldeFiltro(job) + '&order=data.asc', '*'),
       db.historicoStatusJob(job),
       db.buscarLocalizacao(job),
-      db._get('molde_pendencias', 'job=eq.' + encodeURIComponent(job) + '&order=criado_em.asc', '*').catch(e => (avisarErro('carregar as pendências do molde', e), [])),
-      db._get('molde_localizacao_historico', 'job=eq.' + encodeURIComponent(job) + '&order=movido_em.desc', '*').catch(e => (avisarErro('carregar o histórico de localização do molde', e), [])),
+      db._get('molde_pendencias', await moldeFiltro(job) + '&order=criado_em.asc', '*').catch(e => (avisarErro('carregar as pendências do molde', e), [])),
+      db._get('molde_localizacao_historico', await moldeFiltro(job) + '&order=movido_em.desc', '*').catch(e => (avisarErro('carregar o histórico de localização do molde', e), [])),
       db._get('jobs', 'nome=eq.' + encodeURIComponent(job), 'id,nome,ativo,num_cavidades,peso_nominal,sistema_injecao,num_projeto_injecao').catch(e => (avisarErro('carregar os dados do job', e), [])),
-      db._get('molde_anexos', 'job=eq.' + encodeURIComponent(job) + '&order=criado_em.desc', '*').catch(e => (avisarErro('carregar os anexos do molde', e), [])),
-      db._get('molde_peso_verificacoes', 'job=eq.' + encodeURIComponent(job) + '&order=criado_em.desc', '*').catch(e => (avisarErro('carregar as verificações de peso', e), []))
+      db._get('molde_anexos', await moldeFiltro(job) + '&order=criado_em.desc', '*').catch(e => (avisarErro('carregar os anexos do molde', e), [])),
+      db._get('molde_peso_verificacoes', await moldeFiltro(job) + '&order=criado_em.desc', '*').catch(e => (avisarErro('carregar as verificações de peso', e), []))
     ]);
     return {
       lancamentos:   (lancamentos || []).map(db._formatarLancamento),
@@ -620,7 +620,7 @@ const db = {
   },
 
   listarIntervencoesPorJob: async function(job) {
-    return await db._get('molde_intervencoes', 'job=eq.' + encodeURIComponent(job) + '&order=data.desc,criado_em.desc', '*');
+    return await db._get('molde_intervencoes', await moldeFiltro(job) + '&order=data.desc,criado_em.desc', '*');
   },
   salvarIntervencao: async function(dados) {
     if (dados.id) return await db._patch('molde_intervencoes', 'id=eq.' + dados.id, dados);
@@ -748,7 +748,7 @@ const db = {
   },
 
   buscarLocalizacao: async function(job) {
-    const res = await db._get('molde_localizacao', 'job=eq.' + encodeURIComponent(job), '*');
+    const res = await db._get('molde_localizacao', await moldeFiltro(job), '*');
     return res && res.length > 0 ? res[0] : null;
   },
 

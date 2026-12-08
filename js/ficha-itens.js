@@ -9,12 +9,9 @@
   var num = function (n) {
     return n === null || n === undefined ? '—' : Number(n).toLocaleString('pt-BR');
   };
-  var filtroJob = function (job) {
-    return 'job=eq.' + encodeURIComponent(job);
-  };
 
   async function carregar() {
-    S.vinculos = (await db._get('molde_itens', filtroJob(S.job) + '&order=codigo.asc', '*')) || [];
+    S.vinculos = (await db._get('molde_itens', (await moldeFiltro(S.job)) + '&order=codigo.asc', '*')) || [];
     var codigos = S.vinculos.map(function (v) {
       return '"' + v.codigo.replace(/"/g, '') + '"';
     });

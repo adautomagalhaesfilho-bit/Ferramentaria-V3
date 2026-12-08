@@ -115,12 +115,12 @@ function confCalcular(dados) {
 }
 
 async function confiabilidadeCarregar(job) {
-  const enc = encodeURIComponent(job);
+  const fj = await moldeFiltro(job), fm = await moldeFiltro(job, 'molde');
   const [prod, banc, hist, leituras] = await Promise.all([
-    db._get('prod_lancamentos', 'molde=eq.' + enc + '&tipo=ilike.*orretiv*&order=data.asc', 'id,data,hora_inicio,minutos,tipo,atividade,descricao,injetora,tecnicos,parada_programada'),
-    db._get('lancamentos', 'job=eq.' + enc + '&setor=eq.Bancada&tipo=ilike.*orretiv*&order=data.asc', 'id,data,hora_inicio,minutos,tipo,setor,funcionario,descricao,parada_programada'),
-    db._get('molde_localizacao_historico', 'job=eq.' + enc + '&order=movido_em.asc,id.asc', '*'),
-    db._get('molde_contador_ciclos', 'job=eq.' + enc + '&order=data.asc,id.asc', '*')
+    db._get('prod_lancamentos', fm + '&tipo=ilike.*orretiv*&order=data.asc', 'id,data,hora_inicio,minutos,tipo,atividade,descricao,injetora,tecnicos,parada_programada'),
+    db._get('lancamentos', fj + '&setor=eq.Bancada&tipo=ilike.*orretiv*&order=data.asc', 'id,data,hora_inicio,minutos,tipo,setor,funcionario,descricao,parada_programada'),
+    db._get('molde_localizacao_historico', fj + '&order=movido_em.asc,id.asc', '*'),
+    db._get('molde_contador_ciclos', fj + '&order=data.asc,id.asc', '*')
   ]);
   return { prod: prod || [], banc: banc || [], hist: hist || [], leituras: leituras || [], hoje: hojeLocal() };
 }

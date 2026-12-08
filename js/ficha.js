@@ -27,9 +27,9 @@ async function buscarFicha() {
     const [res, localizacao, pendencias, histLoc, prodLancs, intervencoes] = await Promise.all([
       db.buscarFicha(job),
       db.buscarLocalizacao(job),
-      db._get('molde_pendencias', 'job=eq.' + encodeURIComponent(job) + '&order=criado_em.asc', '*').catch(e => (avisarErro('carregar as pendências do molde', e), [])),
-      db._get('molde_localizacao_historico', 'job=eq.' + encodeURIComponent(job) + '&order=movido_em.desc', '*').catch(e => (avisarErro('carregar o histórico de localização do molde', e), [])),
-      db._get('prod_lancamentos', 'molde=eq.' + encodeURIComponent(job) + '&order=data.asc', '*').catch(e => (avisarErro('carregar os lançamentos de produção do molde', e), [])),
+      db._get('molde_pendencias', await moldeFiltro(job) + '&order=criado_em.asc', '*').catch(e => (avisarErro('carregar as pendências do molde', e), [])),
+      db._get('molde_localizacao_historico', await moldeFiltro(job) + '&order=movido_em.desc', '*').catch(e => (avisarErro('carregar o histórico de localização do molde', e), [])),
+      db._get('prod_lancamentos', await moldeFiltro(job, 'molde') + '&order=data.asc', '*').catch(e => (avisarErro('carregar os lançamentos de produção do molde', e), [])),
       db.listarIntervencoesPorJob(job).catch(e => (avisarErro('carregar as intervenções do molde', e), []))
     ]);
     res.localizacao  = localizacao;

@@ -4,7 +4,7 @@
 const _RAM_SETORES = ['Usinagem', 'Bancada', 'Projeto', 'Produção'];
 
 async function buscarRAMsPorJob(job) {
-  const ramsBase = await db._get('ram', 'job=eq.' + encodeURIComponent(job) + '&order=criado_em.desc', '*');
+  const ramsBase = await db._get('ram', await moldeFiltro(job) + '&order=criado_em.desc', '*');
   if (!ramsBase || !ramsBase.length) return [];
   const ids = ramsBase.map(r => r.id);
   const setores = await db._get('ram_setores', 'ram_id=in.(' + ids.join(',') + ')', '*');
