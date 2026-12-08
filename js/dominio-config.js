@@ -17,6 +17,7 @@ var CONFIG_EMPRESA = {
   ocorrencia: { producaoDias: 1, bancadaDias: 45, bancadaSemHistDias: 7 },   // RG-14: dias para juntar corretivas
   criticidade: { percentualA: 20, minOcorrencias: 3, diasB: 120,   // RG-21
     atividadesBico: ['Bico Valvulado', 'Fiapo', 'Bico Quente', 'Camara Quente'], atividadeAlinhamento: 'Alinhamento' },
+  estoque: { horarios: ['07:00', '12:00', '16:00'], tentativas: 3, intervaloMin: 2, horasDesatualizado: 8 },   // RG-22
   bhCicloDiaInicio: 1          // RG-13: dia do mês em que o ciclo do relatório começa (1 = mês cheio)
 };
 
@@ -58,6 +59,12 @@ function configurarEmpresa(fonte) {
   const bico = _cfgJson(cfg.crit_atividades_bico, null);
   if (Array.isArray(bico) && bico.length) C.criticidade.atividadesBico = bico.map(String);
   if (cfg.crit_atividade_alinhamento) C.criticidade.atividadeAlinhamento = String(cfg.crit_atividade_alinhamento);
+  [['estoque_tentativas', 'tentativas', 1, 10], ['estoque_intervalo_min', 'intervaloMin', 0, 60], ['estoque_horas_desatualizado', 'horasDesatualizado', 1, 72]].forEach(([k, campo, min, max]) => {
+    const n = parseInt(cfg[k], 10);
+    if (cfg[k] != null && !isNaN(n) && n >= min && n <= max) C.estoque[campo] = n;
+  });
+  const hor = _cfgJson(cfg.estoque_horarios, null);
+  if (Array.isArray(hor) && hor.length && hor.every((h) => /^\d{2}:\d{2}$/.test(h))) C.estoque.horarios = hor;
   const dia = parseInt(cfg.bh_ciclo_dia_inicio, 10);
   if (dia >= 1 && dia <= 28) C.bhCicloDiaInicio = dia;
   const iso = _cfgJson(cfg.isentos_meta, null);

@@ -173,6 +173,9 @@ function _cfgSecaoOutros() {
     'critPercentual')}${g('Mínimo de ocorrências para ser A', 'critMinOc')}${g('Dias montado para ser B (últimos 12 meses)',
     'critDiasB')}</div><div style="display:flex;gap:12px;flex-wrap:wrap">${g('Atividades de bico valvulado (separe por vírgula)',
     'critBico', 'text')}${g('Atividade de alinhamento', 'critAlinhamento', 'text')}</div>`;
+  const es = `<div style="display:flex;gap:12px;flex-wrap:wrap">${g('Horários da atualização (HH:MM, separe por vírgula)',
+    'estHorarios', 'text')}${g('Tentativas de conferência', 'estTentativas')}${g('Intervalo entre tentativas (min)',
+    'estIntervalo')}${g('Horas para avisar "desatualizado"', 'estHoras')}</div>`;
   return (
     _cfgCard(
       'Isentos de meta (RG-06)',
@@ -197,6 +200,12 @@ function _cfgSecaoOutros() {
       'Classe A: moldes com maior tempo de conserto em cada Produção. Classe B: muito tempo montado em injetora.',
       cr,
       'criticidade',
+    ) +
+    _cfgCard(
+      'Estoque — atualização automática (RG-22)',
+      'A rotina lê a base duas vezes e só publica se as leituras forem iguais.',
+      es,
+      'estoque',
     )
   );
 }
@@ -223,6 +232,7 @@ const _CFG_GRUPOS = {
   bh: ['bhDia'],
   ocorrencia: ['ocProducao', 'ocBancada', 'ocSemHist'],
   criticidade: ['critPercentual', 'critMinOc', 'critDiasB', 'critBico', 'critAlinhamento'],
+  estoque: ['estHorarios', 'estTentativas', 'estIntervalo', 'estHoras'],
 };
 function _cfgRestaurar(grupo) {
   const fab = configFormDe(CONFIG_FABRICA);
