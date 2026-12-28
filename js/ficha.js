@@ -202,6 +202,16 @@ function renderizarFicha(job, res) {
     ${typeof renderizarCardMapeamento === 'function' ? renderizarCardMapeamento(job, res.mapeamentosCalcos||[]) : ''}
   </div>
 
+  <div class="card" style="border-left:4px solid #059669">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+      <div style="font-weight:700;color:#1e3a5f;font-size:15px">🛠️ Histórico de Intervenções</div>
+      ${typeof podeRegistrarIntervencao === 'function' && podeRegistrarIntervencao()
+        ? `<button class="btn-success" style="font-size:12px;padding:6px 14px" onclick="abrirModalIntervencao('${escJs(job)}')">+ Registrar Intervenção</button>`
+        : ''}
+    </div>
+    <div id="fichaIntervencoes">${typeof renderizarIntervencoesHTML==='function' ? renderizarIntervencoesHTML(res.intervencoes||[], job) : ''}</div>
+  </div>
+
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
       <div style="font-weight:700;color:#1e3a5f;font-size:15px">📋 RAM</div>
@@ -231,16 +241,6 @@ function renderizarFicha(job, res) {
   </div>
 
   <div id="fichaConfiabBase"></div>
-
-  <div class="card" style="border-left:4px solid #059669">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
-      <div style="font-weight:700;color:#1e3a5f;font-size:15px">🛠️ Histórico de Intervenções</div>
-      ${typeof podeRegistrarIntervencao === 'function' && podeRegistrarIntervencao()
-        ? `<button class="btn-success" style="font-size:12px;padding:6px 14px" onclick="abrirModalIntervencao('${escJs(job)}')">+ Registrar Intervenção</button>`
-        : ''}
-    </div>
-    <div id="fichaIntervencoes">${typeof renderizarIntervencoesHTML==='function' ? renderizarIntervencoesHTML(res.intervencoes||[], job) : ''}</div>
-  </div>
 
   <div class="card">
     <div style="font-weight:700;color:#1e3a5f;font-size:15px;margin-bottom:16px">📅 Linha do Tempo</div>
